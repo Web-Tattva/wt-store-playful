@@ -1,5 +1,38 @@
 [
-  { "name": "Asha Patil", "role": "Founder", "bio": "Started the business in 2015 and still leads every new project.", "sample": true },
-  { "name": "Rahul Deshmukh", "role": "Operations lead", "bio": "Makes sure every visit happens on time and to standard.", "sample": true },
-  { "name": "Neha Kulkarni", "role": "Customer care", "bio": "Your first point of contact for bookings and questions.", "sample": true }
+  {
+    "name": "Ananya Deshmukh",
+    "role": "Founder & Toy Curator",
+    "bio": "Former Montessori educator who tests every wooden stacker, puzzle, and craft kit with real Bengaluru toddlers before it hits our shelves.",
+    "image": {
+      "src": "/images/about-shop.webp",
+      "alt": "Hands arranging colorful wooden building blocks on a sunlit workshop table",
+      "width": 1152,
+      "height": 864
+    },
+    "sample": true
+  },
+  {
+    "name": "Raghavendra Rao",
+    "role": "Channapatna Craft Lead",
+    "bio": "Coordinates directly with third-generation woodturners in Karnataka to bring natural vegetable-dyed toys to modern Indian homes.",
+    "image": {
+      "src": "/images/prod-toy-family.webp",
+      "alt": "Handcrafted wooden toy figures on a warm wooden shelf",
+      "width": 960,
+      "height": 640
+    },
+    "sample": true
+  },
+  {
+    "name": "Meera Nair",
+    "role": "Gift Concierge & Safety QA",
+    "bio": "Oversees BIS/EN-71 safety checks, birthday hamper curation, and handwritten gift notes for every parcel.",
+    "image": {
+      "src": "/images/prod-puzzles.webp",
+      "alt": "Curated wooden puzzles and colourful playroom toys",
+      "width": 960,
+      "height": 539
+    },
+    "sample": true
+  }
 ]

@@ -1,4 +1,5 @@
-import { Button, Container, SmartLink } from "@/components/primitives";
+import { Container } from "@/components/primitives";
+import { HeaderStoreActions } from "@/components/store/header-store-actions";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import type { Site } from "@/lib/schema";
 import { telHref } from "@/lib/site-utils";
@@ -15,16 +16,16 @@ export function Header({ site }: { site: Site }) {
         <SiteLogo site={site} homeLabel={ui.home} preload />
 
         <nav aria-label={ui.menuTitle} className="hidden lg:block">
-          <NavLinks links={nav.main} className="flex items-center gap-1" externalLabel={ui.externalLinkSuffix} />
+          <NavLinks
+            links={nav.main}
+            className="flex items-center gap-1"
+            externalLabel={ui.externalLinkSuffix}
+          />
         </nav>
 
         <div className="flex items-center gap-1">
+          <HeaderStoreActions />
           {site.features.themeToggle ? <ThemeToggle label={ui.toggleTheme} /> : null}
-          <Button asChild className="ml-2 hidden h-10 lg:inline-flex">
-            <SmartLink href={nav.cta.href} externalLabel={ui.externalLinkSuffix}>
-              {nav.cta.label}
-            </SmartLink>
-          </Button>
           <MobileMenu
             links={nav.main}
             cta={nav.cta}

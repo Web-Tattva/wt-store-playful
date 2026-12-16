@@ -1,0 +1,22 @@
+[
+  {
+    "icon": "shield-check",
+    "title": "BIS & EN-71 Child Safe",
+    "description": "Every toy uses rounded edges and food-grade, non-toxic water-based dyes."
+  },
+  {
+    "icon": "truck",
+    "title": "Free Delivery Above Rs. 999",
+    "description": "Same-day dispatch in Bengaluru and 2–4 day pan-India shipping."
+  },
+  {
+    "icon": "thumbs-up",
+    "title": "14-Day Happy Returns",
+    "description": "Easy exchanges or full refund if a gift isn't quite the right fit."
+  },
+  {
+    "icon": "sparkles",
+    "title": "Complimentary Gift Wrap",
+    "description": "Colourful illustrated wrapping paper and a handwritten note on every order."
+  }
+]

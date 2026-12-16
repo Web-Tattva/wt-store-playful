@@ -1,0 +1,116 @@
+[
+  {
+    "slug": "wooden-toys",
+    "title": "Wooden & Montessori",
+    "subtitle": "Ages 1–6 · Natural Neem",
+    "description": "Hand-turned Channapatna & neem wood stackers, rainbows, and push toys painted with child-safe vegetable dyes.",
+    "image": {
+      "src": "/images/col-wooden.webp",
+      "alt": "Colorful wooden stacking rainbow arch and geometric building blocks",
+      "width": 864,
+      "height": 1152
+    },
+    "illustration": "rainbow",
+    "accentTone": "amber",
+    "featured": true,
+    "seo": {
+      "title": "Wooden & Montessori Toys",
+      "description": "Handcrafted neem wood stacking rainbows, trains, and Montessori toys with non-toxic vegetable dyes."
+    }
+  },
+  {
+    "slug": "board-games",
+    "title": "Board Games & Puzzles",
+    "subtitle": "Ages 4–99 · Family Night",
+    "description": "Screen-free strategy boards, wooden jigsaw maps, and vibrant tabletop games built for rainy Sunday afternoons.",
+    "image": {
+      "src": "/images/col-boardgames.webp",
+      "alt": "Brightly colored tabletop game and creative puzzle pieces",
+      "width": 960,
+      "height": 640
+    },
+    "illustration": "puzzle",
+    "accentTone": "sky",
+    "featured": true,
+    "seo": {
+      "title": "Board Games & Puzzles",
+      "description": "Family board games, jigsaw puzzles, and memory decks for kids and grown-ups."
+    }
+  },
+  {
+    "slug": "plush-friends",
+    "title": "Plush & Cuddly",
+    "subtitle": "Ages 0+ · Organic Cotton",
+    "description": "Ultra-soft organic cotton stuffed animals and bedtime buddies stitched with embroidered eyes for safe snuggles.",
+    "image": {
+      "src": "/images/col-plush.webp",
+      "alt": "Soft plush toys and cozy playroom companions",
+      "width": 960,
+      "height": 640
+    },
+    "illustration": "plush",
+    "accentTone": "coral",
+    "featured": true,
+    "seo": {
+      "title": "Plush & Cuddly Toys",
+      "description": "Huggable organic cotton plushies and soft bedtime friends for babies and toddlers."
+    }
+  },
+  {
+    "slug": "stem-kits",
+    "title": "STEM & Building",
+    "subtitle": "Ages 5–12 · Tinker & Build",
+    "description": "Interlocking building bricks, gear kits, and hands-on engineering sets that turn curiosity into real creations.",
+    "image": {
+      "src": "/images/col-stem.webp",
+      "alt": "Bright interlocking building blocks and construction bricks",
+      "width": 1024,
+      "height": 647
+    },
+    "illustration": "rocket",
+    "accentTone": "lavender",
+    "featured": true,
+    "seo": {
+      "title": "STEM & Building Kits",
+      "description": "Colorful building blocks, STEM kits, and creative engineering toys for curious minds."
+    }
+  },
+  {
+    "slug": "art-craft",
+    "title": "Art & Craft",
+    "subtitle": "Ages 3–10 · Washable & Safe",
+    "description": "Beeswax crayons, washable tempera paints, brush sets, and DIY craft kits for messy, joyful afternoons.",
+    "image": {
+      "src": "/images/col-artcraft.webp",
+      "alt": "Vibrant crayons and kids art craft supplies",
+      "width": 960,
+      "height": 640
+    },
+    "illustration": "palette",
+    "accentTone": "lemon",
+    "featured": true,
+    "seo": {
+      "title": "Art & Craft Supplies for Kids",
+      "description": "Non-toxic beeswax crayons, paintbrushes, and DIY craft boxes."
+    }
+  },
+  {
+    "slug": "outdoor-play",
+    "title": "Outdoor & Active",
+    "subtitle": "Ages 3–12 · Park & Terrace",
+    "description": "Easy-fly cotton kites, colourful skipping ropes, and active lawn games that get kids running outside.",
+    "image": {
+      "src": "/images/col-outdoor.webp",
+      "alt": "Colorful kite flying high on a bright sunny day",
+      "width": 960,
+      "height": 720
+    },
+    "illustration": "kite",
+    "accentTone": "mint",
+    "featured": true,
+    "seo": {
+      "title": "Outdoor & Active Toys",
+      "description": "Kites, lawn games, and active outdoor toys for parks and terraces."
+    }
+  }
+]

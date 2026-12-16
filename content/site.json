@@ -1,94 +1,121 @@
 {
-  "url": "https://example.com",
+  "url": "https://taratoybox.example.com",
   "locale": "en-IN",
   "business": {
-    "name": "Sample Business",
-    "legalName": "Sample Business Private Limited",
-    "tagline": "Reliable local service, done right.",
-    "description": "Sample Business is a trusted local service provider in Pune. We help families and businesses with friendly, on-time and fairly priced service.",
-    "category": "general",
-    "foundedYear": 2015,
+    "name": "Tara Toy Box",
+    "legalName": "Tara Toy Box & Playcraft Pvt. Ltd.",
+    "tagline": "Screen-free wooden toys, puzzles & cuddly friends for curious kids",
+    "description": "Handcrafted Indian wooden toys, organic cotton plushies, family board games, and washable art kits curated in Indiranagar, Bengaluru.",
+    "category": "store",
+    "foundedYear": 2021,
     "priceRange": "₹₹"
   },
   "contact": {
-    "phone": "+91 98765 43210",
-    "whatsapp": "919876543210",
-    "whatsappMessage": "Hi {name}, I found you on your website and would like to know more.",
-    "email": "hello@example.com",
+    "phone": "+91 98450 12345",
+    "whatsapp": "919845012345",
+    "whatsappMessage": "Hi Tara Toy Box! I would love help picking a toy gift.",
+    "email": "hello@taratoybox.example.com",
     "address": {
-      "street": "Office 101, Sample Plaza, FC Road",
-      "locality": "Shivajinagar",
-      "city": "Pune",
-      "region": "Maharashtra",
-      "postalCode": "411005",
+      "street": "42, 12th Main Road, HAL 2nd Stage",
+      "locality": "Indiranagar",
+      "city": "Bengaluru",
+      "region": "Karnataka",
+      "postalCode": "560038",
       "country": "India",
       "countryCode": "IN"
     },
     "geo": {
-      "lat": 18.5308,
-      "lng": 73.8475
+      "lat": 12.9716,
+      "lng": 77.6412
     },
     "hours": [
-      { "days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "09:30", "closes": "19:00" },
-      { "days": ["Sa"], "opens": "10:00", "closes": "16:00" }
+      {
+        "days": ["Mo", "Tu", "We", "Th", "Fr", "Sa"],
+        "opens": "10:00",
+        "closes": "20:00"
+      },
+      {
+        "days": ["Su"],
+        "opens": "11:00",
+        "closes": "19:00"
+      }
     ],
-    "hoursNote": "Closed on Sundays and public holidays."
+    "hoursNote": "Open all 7 days · Same-day Bengaluru courier before 4 PM"
   },
   "social": [
-    { "platform": "facebook", "url": "https://www.facebook.com/", "label": "Facebook" },
-    { "platform": "instagram", "url": "https://www.instagram.com/", "label": "Instagram" },
-    { "platform": "youtube", "url": "https://www.youtube.com/", "label": "YouTube" },
-    { "platform": "linkedin", "url": "https://www.linkedin.com/", "label": "LinkedIn" }
+    {
+      "platform": "instagram",
+      "url": "https://instagram.com/taratoybox",
+      "label": "Instagram"
+    },
+    {
+      "platform": "youtube",
+      "url": "https://youtube.com/@taratoybox",
+      "label": "YouTube"
+    },
+    {
+      "platform": "whatsapp",
+      "url": "https://wa.me/919845012345",
+      "label": "WhatsApp"
+    }
   ],
-  "youtube": {
-    "channelUrl": "https://www.youtube.com/",
-    "featuredVideoId": "aqz-KE-bpKQ",
-    "featuredVideoTitle": "A short look at how we work"
-  },
+  "youtube": {},
   "nav": {
     "main": [
-      { "label": "Home", "href": "/" },
+      { "label": "Shop", "href": "/shop" },
+      { "label": "Collections", "href": "/collections" },
       { "label": "About", "href": "/about" },
-      { "label": "Services", "href": "/services" },
-      { "label": "Gallery", "href": "/gallery" },
       { "label": "FAQ", "href": "/faq" },
       { "label": "Contact", "href": "/contact" }
     ],
-    "cta": { "label": "Book a visit", "href": "/contact" }
+    "cta": { "label": "Shop All Toys", "href": "/shop" }
   },
   "footer": {
-    "about": "Friendly, reliable local service in Pune since 2015. Call or WhatsApp us any working day.",
+    "about": "Joyful, screen-free toys crafted in India with non-toxic vegetable dyes, organic cotton, and generous doses of imagination.",
     "columns": [
       {
-        "title": "Explore",
+        "title": "Playgrounds",
         "links": [
-          { "label": "About us", "href": "/about" },
-          { "label": "Services", "href": "/services" },
-          { "label": "Gallery", "href": "/gallery" },
-          { "label": "FAQ", "href": "/faq" },
-          { "label": "Contact", "href": "/contact" }
+          { "label": "All Toys", "href": "/shop" },
+          { "label": "Wooden & Montessori", "href": "/collections/wooden-toys" },
+          { "label": "Board Games & Puzzles", "href": "/collections/board-games" },
+          { "label": "Plush & Cuddly", "href": "/collections/plush-friends" }
+        ]
+      },
+      {
+        "title": "Store",
+        "links": [
+          { "label": "Our Story", "href": "/about" },
+          { "label": "Wishlist", "href": "/wishlist" },
+          { "label": "Search", "href": "/search" },
+          { "label": "Contact & Visit", "href": "/contact" }
         ]
       }
     ],
-    "copyright": "© {year} {name}. All rights reserved."
+    "copyright": "© 2026 Tara Toy Box. Demo store — sample content."
   },
   "seo": {
-    "titleTemplate": "%s | Sample Business",
-    "defaultTitle": "Sample Business | Reliable local service in Pune",
-    "description": "Sample Business offers reliable, fairly priced local services in Pune. Call or WhatsApp to book a visit.",
-    "keywords": ["local service Pune", "Sample Business", "Pune"],
-    "noindex": true
+    "titleTemplate": "%s | Tara Toy Box",
+    "defaultTitle": "Tara Toy Box — Playful Wooden Toys, Puzzles & Plushies in India",
+    "description": "Shop colourful neem wood stacking rainbows, Channapatna trains, organic cotton plushies, and family board games with free gift wrap across India.",
+    "keywords": ["wooden toys india", "kids toy shop bengaluru", "montessori toys", "channapatna toys", "board games for kids"],
+    "noindex": false
   },
   "compliance": {
-    "cookieNotice": true,
+    "cookieNotice": false,
     "legalPages": {
       "privacy": true,
       "terms": true,
       "refund": true,
-      "shipping": false
+      "shipping": true
     },
-    "legalLastUpdated": "2026-12-01",
-    "jurisdiction": "Pune, Maharashtra"
+    "legalLastUpdated": "2026-10-01",
+    "jurisdiction": "Bengaluru, Karnataka",
+    "gstin": "29AABCT1234F1Z5",
+    "grievanceOfficer": {
+      "name": "Ananya Deshmukh",
+      "email": "hello@taratoybox.example.com"
+    }
   },
   "features": {
     "lite": false,
@@ -98,243 +125,371 @@
     "themeToggle": true
   },
   "theme": {
-    "defaultMode": "light"
+    "defaultMode": "light",
+    "colorPreset": "tangerine"
   },
   "demoBadge": {
     "enabled": true,
-    "label": "Demo website by Web Tattva",
-    "href": "https://webtattva.com"
+    "label": "Demo Site · Sample Store",
+    "href": "https://webtattva.in"
   },
   "forms": {
     "endpoint": ""
   },
+  "store": {
+    "currency": "INR",
+    "currencyLocale": "en-IN",
+    "freeShippingThreshold": 999,
+    "standardShippingFee": 79,
+    "whatsappProductTemplate": "Hi Tara Toy Box! I have a question about {product} ({variant}, SKU: {sku}, {price}).",
+    "inquirySubjects": [
+      "Age recommendation & gift advice",
+      "Birthday return-gift bulk order",
+      "Order tracking & delivery",
+      "Preschool / Montessori wholesale"
+    ],
+    "trustStrip": [
+      { "icon": "shield-check", "label": "BIS & EN-71 Safe" },
+      { "icon": "truck", "label": "Cash on Delivery" },
+      { "icon": "thumbs-up", "label": "14-Day Easy Returns" },
+      { "icon": "sparkles", "label": "Free Gift Wrap" }
+    ],
+    "sizeChart": {
+      "title": "Toy Age & Size Guide",
+      "subtitle": "Quick reference for picking the right developmental stage.",
+      "columns": ["Age Stage", "Best Toy Types", "Typical Size / Pieces"],
+      "rows": [
+        ["0–12 Months", "Organic plushies & soft rattles", "15–30 cm · Zero small parts"],
+        ["1–3 Years", "Stacking rainbows & pull-along trains", "Chunky 4+ cm blocks"],
+        ["3–6 Years", "Castle blocks, beeswax crayons & floor puzzles", "48–80 pieces"],
+        ["6–12 Years", "STEM brick builders, board games & kites", "120+ pieces · Strategy play"]
+      ],
+      "note": "Need help choosing for a birthday? Message us on WhatsApp with the child's age!"
+    }
+  },
+  "blocks": {
+    "trustBadges": {
+      "eyebrow": "Why Parents Trust Us",
+      "title": "Built for safe, joyful play",
+      "subtitle": "Every toy on our shelf passes strict child-safety, durability, and fun tests."
+    },
+    "collections": {
+      "eyebrow": "Explore by Play Style",
+      "title": "Bright Illustrated Categories",
+      "subtitle": "Pick a playful corner—from Channapatna woodcraft to rainy-day board games."
+    },
+    "featuredProducts": {
+      "eyebrow": "Playroom Favourites",
+      "title": "Bestselling Toys & Gifts",
+      "subtitle": "Hover any card to peek at another angle, or tap Quick View to pick an edition."
+    },
+    "editorialStory": {
+      "eyebrow": "Our Toy Workshop",
+      "title": "Made for muddy knees, tall towers & bedtime stories",
+      "subtitle": "Rooted in Indian craft, designed for modern screen-free childhoods.",
+      "paragraphs": [
+        "We started Tara Toy Box in Indiranagar because finding cheerful, plastic-free toys that kids actually reach for every morning felt surprisingly hard.",
+        "Working alongside Channapatna woodturners, organic cotton tailors, and Indian illustrators, we craft durable toys that survive sibling hand-me-downs."
+      ],
+      "cta": { "label": "Read Our Story", "href": "/about" },
+      "image": {
+        "src": "/images/about-shop.webp",
+        "alt": "Hands arranging colorful wooden blocks on a sunlit workshop table",
+        "width": 1152,
+        "height": 864
+      }
+    },
+    "stats": {
+      "eyebrow": "Playtime Numbers",
+      "title": "Spreading smiles across India"
+    },
+    "reviews": {
+      "eyebrow": "Parent Love",
+      "title": "Notes from Happy Playrooms",
+      "subtitle": "Honest feedback from families across Bengaluru, Mumbai, and Pune."
+    },
+    "faq": {
+      "eyebrow": "Quick Answers",
+      "title": "Frequently Asked Questions",
+      "subtitle": "Everything about toy safety, gift wrapping, and pan-India delivery."
+    },
+    "team": {
+      "eyebrow": "Toy Curators",
+      "title": "Meet the Playmakers",
+      "subtitle": "Educators, craftspeople, and gift-wrapping pros behind every box."
+    },
+    "cta": {
+      "title": "Picking a birthday or return-gift hamper?",
+      "subtitle": "Chat with our toy curators on WhatsApp or browse our ready-to-ship toy box.",
+      "primary": { "label": "Browse All Toys", "href": "/shop" },
+      "secondary": { "label": "Ask Gift Concierge", "href": "/contact" }
+    }
+  },
   "pages": {
     "home": {
       "seo": {
-        "title": "Reliable local service in Pune",
-        "description": "Sample Business offers reliable, fairly priced local services in Pune. Call or WhatsApp to book a visit."
+        "title": "Tara Toy Box — Playful Wooden Toys, Puzzles & Plushies in India",
+        "description": "Shop colourful neem wood stacking rainbows, Channapatna trains, organic cotton plushies, and family board games across India."
       },
+      "sections": [
+        "hero",
+        "trustBadges",
+        "collections",
+        "featuredProducts",
+        "editorialStory",
+        "stats",
+        "reviews",
+        "faq",
+        "cta"
+      ],
       "hero": {
-        "eyebrow": "Serving Pune since 2015",
-        "title": "Reliable local service, done right the first time",
-        "subtitle": "Friendly experts, honest prices and on-time visits. Tell us what you need and we will take it from there.",
-        "primaryCta": { "label": "Book a visit", "href": "/contact" },
-        "secondaryCta": { "label": "Our services", "href": "/services" },
-        "highlights": ["Same-week appointments", "Transparent pricing", "Trained, verified staff"],
+        "eyebrow": "New Arrivals · Free Gift Wrap on Every Order",
+        "title": "Bright, Bouncy Toys for Curious Little Minds",
+        "subtitle": "Handcrafted Indian neem wood rainbows, organic cotton plushies, and screen-free board games—delivered gift-ready across India.",
+        "primaryCta": { "label": "Shop Toys", "href": "/shop" },
+        "secondaryCta": { "label": "Explore Categories", "href": "/collections" },
+        "highlights": [
+          "Non-toxic vegetable dyes",
+          "Free shipping above Rs. 999",
+          "Cash on Delivery"
+        ],
         "image": {
-          "src": "/images/placeholder-hero.webp",
-          "alt": "Illustration of our team at work",
-          "width": 1200,
-          "height": 900
+          "src": "/images/hero-toys.webp",
+          "alt": "Colorful wooden stacking rainbows, plush animals, and Channapatna toys on a sunlit table",
+          "width": 1344,
+          "height": 756
         }
+      }
+    },
+    "shop": {
+      "seo": {
+        "title": "Shop All Toys",
+        "description": "Filter our full toy catalogue by category, edition, or price—from wooden stackers to STEM kits."
       },
-      "services": {
-        "eyebrow": "What we do",
-        "title": "Services built around you",
-        "subtitle": "Pick a service to see what is included, or message us for something custom."
+      "header": {
+        "title": "The Toy Box",
+        "subtitle": "Filter by play category or edition, hover to peek, and add your favourites to the bag."
       },
-      "stats": {
-        "title": "Trusted by our neighbours"
+      "perPage": 8
+    },
+    "collections": {
+      "seo": {
+        "title": "Toy Collections",
+        "description": "Explore toys by play style: Wooden & Montessori, Board Games, Plushies, STEM Kits, Art & Craft, and Outdoor Play."
       },
-      "testimonials": {
-        "eyebrow": "Reviews",
-        "title": "What our customers say"
+      "header": {
+        "title": "Play Collections",
+        "subtitle": "Six cheerful corners curated for every age and curiosity."
+      }
+    },
+    "product": {
+      "seo": {
+        "title": "Toy Details",
+        "description": "Detailed toy specifications, safety notes, age guide, and WhatsApp gift help."
+      }
+    },
+    "checkout": {
+      "seo": {
+        "title": "Checkout",
+        "description": "Complete your Tara Toy Box order with Cash on Delivery, UPI, or Card."
       },
-      "video": {
-        "eyebrow": "Watch",
-        "title": "See how we work",
-        "subtitle": "A two-minute look behind the scenes."
+      "header": {
+        "title": "Checkout",
+        "subtitle": "Fast, friendly checkout with Cash on Delivery and free gift wrapping."
+      }
+    },
+    "orderSuccess": {
+      "seo": {
+        "title": "Order Confirmed",
+        "description": "Hooray! Your Tara Toy Box parcel is confirmed."
+      }
+    },
+    "wishlist": {
+      "seo": {
+        "title": "Saved Wishlist",
+        "description": "Your saved toy favourites and birthday gift ideas."
       },
-      "faq": {
-        "eyebrow": "FAQ",
-        "title": "Questions, answered"
+      "header": {
+        "title": "Your Wishlist",
+        "subtitle": "Save birthday ideas here and pop them into your bag whenever you're ready."
       },
-      "cta": {
-        "title": "Ready when you are",
-        "subtitle": "Call, WhatsApp or send a message. We usually reply within an hour on working days.",
-        "primary": { "label": "Contact us", "href": "/contact" },
-        "secondary": { "label": "View services", "href": "/services" }
+      "emptyTitle": "Your wishlist is waiting for favourites!",
+      "emptySubtitle": "Tap the heart on any toy card to save it here for birthdays or festivals.",
+      "emptyCta": { "label": "Explore the Toy Box", "href": "/shop" }
+    },
+    "search": {
+      "seo": {
+        "title": "Search Toys",
+        "description": "Search wooden toys, plushies, puzzles, crayons, and kites."
+      },
+      "header": {
+        "title": "Search Toys",
+        "subtitle": "Find toys by name, age stage, or play category."
       }
     },
     "about": {
       "seo": {
-        "title": "About us",
-        "description": "Meet the team behind Sample Business and learn how we work."
+        "title": "About Tara Toy Box",
+        "description": "How our Bengaluru toy studio partners with Indian artisans to create screen-free childhood classics."
       },
       "header": {
-        "title": "About Sample Business",
-        "subtitle": "A small, local team that cares about doing the job properly."
+        "title": "Our Playful Story",
+        "subtitle": "Crafted in India, tested by real toddlers, and wrapped with care."
       },
+      "sections": ["story", "values", "team", "stats", "cta"],
       "story": {
-        "title": "Our story",
+        "title": "Why we build heirloom playthings",
         "paragraphs": [
-          "We started in 2015 with one simple promise: turn up on time, explain things clearly and charge a fair price.",
-          "Today our team serves hundreds of homes and businesses across Pune, and most of our new customers come from word of mouth."
+          "Tara Toy Box began as a weekend toy-lending library in Indiranagar, Bengaluru. Watching kids ignore flashy battery-powered gadgets in favour of simple wooden rainbows and story-driven board games inspired our own line.",
+          "Today we partner with Channapatna woodturners, organic textile workshops, and children's book illustrators to bring safe, bright, screen-free toys to families across India."
         ],
         "image": {
-          "src": "/images/placeholder-about.webp",
-          "alt": "Our team in the office",
-          "width": 1200,
-          "height": 900
+          "src": "/images/about-shop.webp",
+          "alt": "Artisan hands arranging colorful wooden blocks in a sunlit workshop",
+          "width": 1152,
+          "height": 864
         }
       },
       "values": {
-        "eyebrow": "How we work",
-        "title": "What you can expect",
+        "eyebrow": "Our Toy Promise",
+        "title": "What goes into every box",
         "items": [
-          { "icon": "clock", "title": "On time", "description": "We confirm a time slot and keep it." },
-          { "icon": "shield-check", "title": "Honest pricing", "description": "Clear quotes before any work starts." },
-          { "icon": "smile", "title": "Friendly team", "description": "Trained, verified and polite staff." }
+          {
+            "icon": "leaf",
+            "title": "Natural Materials",
+            "description": "Seasoned neem wood, organic cotton, and beeswax—never brittle cheap plastic."
+          },
+          {
+            "icon": "shield-check",
+            "title": "Zero Toxic Dyes",
+            "description": "Food-grade vegetable pigments and washable mineral colours safe for curious mouths."
+          },
+          {
+            "icon": "sparkles",
+            "title": "Open-Ended Play",
+            "description": "No flashing buttons or noise—toys that grow from age 1 to age 8."
+          }
         ]
-      },
-      "team": {
-        "eyebrow": "Team",
-        "title": "The people you will meet"
-      },
-      "stats": {
-        "title": "In numbers"
-      }
-    },
-    "services": {
-      "seo": {
-        "title": "Services",
-        "description": "Explore the services offered by Sample Business in Pune."
-      },
-      "header": {
-        "title": "Our services",
-        "subtitle": "Everything we offer, with clear pricing and no surprises."
-      },
-      "detail": {
-        "featuresTitle": "What is included",
-        "ctaTitle": "Interested in this service?",
-        "ctaSubtitle": "Call or WhatsApp us and we will help you book a convenient slot."
-      }
-    },
-    "gallery": {
-      "seo": {
-        "title": "Gallery",
-        "description": "Photos of our recent work and our workplace."
-      },
-      "header": {
-        "title": "Gallery",
-        "subtitle": "A look at our recent work."
       }
     },
     "faq": {
       "seo": {
-        "title": "Frequently asked questions",
-        "description": "Answers to common questions about our services, pricing and bookings."
+        "title": "Frequently Asked Questions",
+        "description": "Answers about toy safety, COD, pan-India shipping, and bulk birthday hampers."
       },
       "header": {
-        "title": "Frequently asked questions",
-        "subtitle": "Cannot find your answer? Call or WhatsApp us."
+        "title": "Questions & Answers",
+        "subtitle": "Everything parents ask before ordering."
       }
     },
     "contact": {
       "seo": {
-        "title": "Contact us",
-        "description": "Call, WhatsApp, email or visit Sample Business in Pune."
+        "title": "Contact & Store Visit",
+        "description": "Visit our Indiranagar toy shop in Bengaluru or message our gift concierge on WhatsApp."
       },
       "header": {
-        "title": "Contact us",
-        "subtitle": "We usually reply within an hour on working days."
+        "title": "Say Hello!",
+        "subtitle": "Visit our Indiranagar playroom or drop us a note for gift recommendations."
       },
       "form": {
-        "title": "Send us a message",
-        "subtitle": "Share a few details and we will get back to you."
+        "eyebrow": "Send a Note",
+        "title": "Ask our Toy Curators",
+        "subtitle": "Tell us the child's age and interests—we'll reply with 3 handpicked ideas."
       },
       "info": {
-        "title": "Reach us directly"
+        "eyebrow": "Visit the Toy Shop",
+        "title": "Bengaluru Flagship",
+        "subtitle": "Come test our wooden trains and board games in person."
       },
       "map": {
-        "title": "Find us"
+        "eyebrow": "Find Us",
+        "title": "Indiranagar, Bengaluru"
       }
     }
   },
   "ui": {
-    "skipToContent": "Skip to main content",
+    "skipToContent": "Skip to content",
     "home": "Home",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "close": "Close",
     "breadcrumb": "Breadcrumb",
     "menuTitle": "Menu",
-    "toggleTheme": "Toggle dark mode",
-    "callNow": "Call now",
+    "toggleTheme": "Toggle colour theme",
+    "callNow": "Call Shop",
     "whatsapp": "WhatsApp",
-    "whatsappAria": "Chat with us on WhatsApp",
-    "email": "Email us",
-    "getDirections": "Get directions",
-    "learnMore": "Learn more",
-    "viewAll": "View all",
-    "backToServices": "All services",
+    "whatsappAria": "Chat with Tara Toy Box on WhatsApp",
+    "email": "Email",
+    "getDirections": "Get Directions",
+    "learnMore": "Explore",
+    "viewAll": "View All Toys",
     "sampleBadge": "Sample",
-    "externalLinkSuffix": "(opens in a new tab)",
+    "externalLinkSuffix": "(opens in new tab)",
     "contactInfo": {
       "phone": "Phone",
       "email": "Email",
-      "address": "Address",
-      "hours": "Opening hours",
+      "address": "Store Address",
+      "hours": "Store Hours",
       "closed": "Closed"
     },
     "days": {
-      "Mo": "Monday",
-      "Tu": "Tuesday",
-      "We": "Wednesday",
-      "Th": "Thursday",
-      "Fr": "Friday",
-      "Sa": "Saturday",
-      "Su": "Sunday"
+      "Mo": "Mon",
+      "Tu": "Tue",
+      "We": "Wed",
+      "Th": "Thu",
+      "Fr": "Fri",
+      "Sa": "Sat",
+      "Su": "Sun"
     },
     "map": {
-      "load": "Show map",
-      "note": "The map is loaded from Google Maps only when you click.",
-      "iframeTitle": "Map showing our location"
+      "load": "Load interactive map",
+      "note": "Map loads from Google Maps when clicked.",
+      "iframeTitle": "Map to Tara Toy Box in Indiranagar, Bengaluru"
     },
     "video": {
       "play": "Play video"
     },
     "cookie": {
-      "message": "We use only essential cookies and local storage to run this site. Embedded maps and videos load only when you click them.",
-      "accept": "OK",
-      "decline": "Dismiss",
-      "policyLink": "Privacy policy"
+      "message": "We use essential storage to keep your toy bag and wishlist saved.",
+      "accept": "Got it",
+      "decline": "Essential only",
+      "policyLink": "Privacy Policy"
     },
     "form": {
       "labels": {
-        "name": "Your name",
-        "phone": "Phone number",
-        "email": "Email",
-        "service": "Service",
+        "name": "Your Name",
+        "phone": "Phone / WhatsApp",
+        "email": "Email Address",
+        "service": "Topic",
         "message": "How can we help?",
-        "consent": "I agree to be contacted about my enquiry and accept the privacy policy."
+        "consent": "I agree to be contacted regarding my enquiry."
       },
       "placeholders": {
-        "name": "Full name",
-        "phone": "+91 98765 43210",
-        "email": "you@example.com",
-        "message": "Tell us a little about what you need"
+        "name": "Priya Sharma",
+        "phone": "+91 98450 00000",
+        "email": "priya@example.com",
+        "message": "Looking for a 4th birthday gift under Rs. 1,500..."
       },
       "optional": "optional",
-      "selectService": "Not sure yet",
-      "submit": "Send message",
-      "submitting": "Sending…",
-      "successTitle": "Thank you!",
-      "successMessage": "Your message has been received. We will get back to you shortly.",
-      "errorMessage": "Something went wrong. Please try again, or call or WhatsApp us.",
+      "selectService": "Choose a topic",
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "successTitle": "Message received!",
+      "successMessage": "Thanks for writing in—our toy curators will reply within a few hours.",
+      "errorMessage": "Something went wrong. Please message us on WhatsApp instead.",
       "errors": {
-        "required": "This field is required.",
-        "invalidEmail": "Please enter a valid email address.",
-        "invalidPhone": "Please enter a valid phone number.",
-        "tooShort": "This is too short.",
-        "tooLong": "This is too long.",
-        "consent": "Please accept to continue."
+        "required": "This field is required",
+        "invalidEmail": "Please enter a valid email address",
+        "invalidPhone": "Please enter a valid 10-digit phone number",
+        "tooShort": "Please add a few more details",
+        "tooLong": "Message is too long",
+        "consent": "Please tick the box to continue"
       }
     },
     "footer": {
-      "contact": "Contact",
-      "legal": "Legal",
-      "followUs": "Follow us",
+      "contact": "Visit & Contact",
+      "legal": "Policies",
+      "followUs": "Follow the Fun",
       "gstin": "GSTIN"
     },
     "legal": {
@@ -342,9 +497,131 @@
     },
     "notFound": {
       "code": "404",
-      "title": "Page not found",
-      "message": "The page you are looking for does not exist or has moved.",
-      "cta": "Back to home"
+      "title": "Oops! That toy rolled under the sofa",
+      "message": "We couldn't find the page you're looking for. Let's head back to the toy box!",
+      "cta": "Back to Home"
+    },
+    "store": {
+      "bagLabel": "Toy Bag",
+      "bagTitle": "Your Toy Bag",
+      "bagEmpty": "Your toy bag is empty—let's fill it with something fun!",
+      "bagEmptyCta": "Browse Toys",
+      "wishlistLabel": "Wishlist",
+      "searchLabel": "Search",
+      "addToBag": "Add to Bag",
+      "addedToBag": "Added to Bag!",
+      "outOfStock": "Sold Out",
+      "inStock": "In Stock",
+      "quickView": "Quick View",
+      "viewDetails": "Full Details",
+      "wishlistAdd": "Save to Wishlist",
+      "wishlistRemove": "Remove from Wishlist",
+      "moveToBag": "Move to Bag",
+      "remove": "Remove",
+      "quantity": "Qty",
+      "subtotal": "Subtotal",
+      "discount": "Promo Discount",
+      "shipping": "Shipping",
+      "freeShipping": "FREE",
+      "total": "Total",
+      "proceedToCheckout": "Proceed to Checkout",
+      "continueShopping": "Keep Browsing",
+      "sizeChart": "Age & Size Guide",
+      "askWhatsapp": "Ask on WhatsApp",
+      "selectVariant": "Choose Edition",
+      "skuLabel": "SKU",
+      "specificationsTitle": "Toy Specs & Safety",
+      "careTitle": "Care & Cleaning",
+      "relatedTitle": "More Playroom Favourites",
+      "allCategories": "All Toys",
+      "allEditions": "All Editions",
+      "filterCategory": "Category",
+      "filterEdition": "Edition",
+      "clearFilters": "Reset Filters",
+      "sortBy": "Sort",
+      "sortOptions": {
+        "featured": "Featured",
+        "priceAsc": "Price: Low to High",
+        "priceDesc": "Price: High to Low",
+        "newest": "Newest"
+      },
+      "showingResults": "Showing {count} toys",
+      "previousPage": "Previous",
+      "nextPage": "Next",
+      "searchPlaceholder": "Search wooden toys, plushies, puzzles...",
+      "searchNoResults": "No toys matched that search. Try 'rainbow', 'puzzle', or 'plush'.",
+      "coupon": {
+        "label": "Promo Code",
+        "placeholder": "Try PLAY10 or TOYBOX200",
+        "apply": "Apply",
+        "remove": "Remove",
+        "invalid": "Code not recognised. Try PLAY10 or TOYBOX200.",
+        "minOrderError": "Add Rs. {min} more to use this code.",
+        "appliedPrefix": "Applied"
+      },
+      "checkout": {
+        "contactStep": "1. Parent / Gifter Details",
+        "addressStep": "2. Delivery Address",
+        "deliveryStep": "3. Shipping Speed",
+        "paymentStep": "4. Payment Method (Demo)",
+        "placeOrder": "Place Demo Order",
+        "placingOrder": "Wrapping your order...",
+        "emptyBag": "Your bag is empty. Add a toy before checking out!",
+        "orderSummary": "Order Summary",
+        "fields": {
+          "fullName": "Full Name",
+          "phone": "Mobile Number",
+          "email": "Email Address",
+          "addressLine": "House / Flat & Street",
+          "city": "City",
+          "state": "State",
+          "pincode": "PIN Code",
+          "notes": "Gift Note / Delivery Instructions (Optional)"
+        },
+        "deliveryMethods": [
+          {
+            "id": "standard",
+            "title": "Standard Pan-India (2–4 Days)",
+            "subtitle": "Free above Rs. 999 · Includes gift wrap",
+            "fee": 79
+          },
+          {
+            "id": "express",
+            "title": "Express Air / Same-Day Bengaluru",
+            "subtitle": "Dispatched within 4 hours on weekdays",
+            "fee": 149
+          }
+        ],
+        "paymentMethods": [
+          {
+            "id": "upi",
+            "title": "UPI (GPay / PhonePe / Paytm)",
+            "subtitle": "Instant demo confirmation"
+          },
+          {
+            "id": "cod",
+            "title": "Cash on Delivery (COD)",
+            "subtitle": "Pay by cash or UPI at your doorstep"
+          },
+          {
+            "id": "card",
+            "title": "Credit / Debit Card",
+            "subtitle": "Visa, Mastercard & RuPay"
+          }
+        ]
+      },
+      "orderSuccess": {
+        "eyebrow": "Hooray! Demo Order Placed",
+        "title": "Your Toy Box is Being Wrapped!",
+        "subtitle": "This is a frontend demo—no real payment was charged. Below is your mock order summary.",
+        "referenceLabel": "Order Reference",
+        "itemsLabel": "Toys in Parcel",
+        "deliveryLabel": "Shipping Method",
+        "paymentLabel": "Payment Method",
+        "totalLabel": "Total Paid",
+        "backToShop": "Back to Toy Box",
+        "contactConcierge": "Chat on WhatsApp"
+      }
     }
   }
 }

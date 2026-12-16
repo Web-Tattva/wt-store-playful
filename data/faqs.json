@@ -1,7 +1,22 @@
 [
-  { "question": "Which areas do you serve?", "answer": "We serve all of Pune and nearby areas. Message us your location and we will confirm availability." },
-  { "question": "How do I book?", "answer": "Call us, send a WhatsApp message or use the contact form. We will confirm a time slot that suits you." },
-  { "question": "How much does it cost?", "answer": "Prices depend on the service. You always get a clear quote before any work starts, with no hidden charges." },
-  { "question": "Which payment methods do you accept?", "answer": "We accept UPI, cards, bank transfer and cash." },
-  { "question": "Can I reschedule?", "answer": "Yes. Let us know at least a few hours in advance and we will find a new slot." }
+  {
+    "question": "Are your wooden toys and crayons safe for babies who mouth toys?",
+    "answer": "Yes! Every wooden toy is sanded smooth with rounded corners and finished with water-based, food-grade vegetable dyes. Our plushies use 100% embroidered features with zero plastic buttons."
+  },
+  {
+    "question": "Do you offer Cash on Delivery (COD) and pan-India shipping?",
+    "answer": "Yes, we deliver across India in 2–4 working days with free shipping on orders above Rs. 999. Cash on Delivery, UPI, cards, and net banking are all supported."
+  },
+  {
+    "question": "Can you gift wrap my order and add a birthday note?",
+    "answer": "Complimentary illustrated gift wrap is included on every order! Just add your message in the Delivery Notes box at checkout or message us on WhatsApp."
+  },
+  {
+    "question": "What if a toy arrives damaged or isn't the right age fit?",
+    "answer": "We offer a 14-day happy returns and exchange policy on unused items in original packaging. Reach out on WhatsApp or email and we will arrange a doorstep pickup."
+  },
+  {
+    "question": "Do you take bulk orders for birthday return gifts or preschools?",
+    "answer": "Yes! We curate custom return-gift hampers for 10+ kids and supply Montessori classrooms across India. Tap 'Ask on WhatsApp' for bulk pricing."
+  }
 ]

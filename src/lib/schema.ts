@@ -4,14 +4,12 @@
  * - Objects are strict: an unknown or misspelled key is an error, not silently ignored.
  * - `pnpm validate` (scripts/validate-content.ts) runs these plus cross-file checks.
  * - src/lib/data.ts parses with these too, so `pnpm build` fails on invalid content.
- *
- * This file is imported by client components (contact form), so keep it free of
- * heavy imports: only zod and plain string lists.
  */
 import { z } from "zod";
 
 import { ICON_NAMES } from "@/components/primitives/icon-names";
 import { BUSINESS_CATEGORIES } from "@/lib/seo/categories";
+import { COLOR_PRESET_NAMES } from "@/theme/presets";
 
 /* -------------------------------------------------------------------------- */
 /* Building blocks                                                            */
@@ -19,13 +17,11 @@ import { BUSINESS_CATEGORIES } from "@/lib/seo/categories";
 
 export const text = z.string().trim().min(1, "Must not be empty");
 
-/** Internal path ("/about"), in-page anchor ("#contact"), or absolute http(s)/mailto/tel URL. */
 export const href = text.refine(
   (v) => /^(\/(?!\/)|#|https?:\/\/|mailto:|tel:)/.test(v),
   "Must start with '/', '#', 'https://', 'http://', 'mailto:' or 'tel:'",
 );
 
-/** Image path in /public (starts with "/") or an absolute https URL. */
 export const imageSrc = text.refine(
   (v) => /^(\/(?!\/)|https:\/\/)/.test(v),
   "Must be a /public path (starting with '/') or an https:// URL",
@@ -39,7 +35,6 @@ const time24 = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use 24h HH:MM, e.g
 
 export const DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] as const;
 export const daySchema = z.enum(DAYS);
-
 export const iconName = z.enum(ICON_NAMES);
 
 export const SOCIAL_PLATFORMS = [
@@ -62,10 +57,9 @@ export const linkSchema = z.strictObject({
 
 export const imageSchema = z.strictObject({
   src: imageSrc,
-  alt: z.string().trim(), // "" is allowed for purely decorative images
+  alt: z.string().trim(),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  /** Optional tiny base64 placeholder. If omitted, a neutral shimmer is used. */
   blurDataURL: z.string().startsWith("data:image/").optional(),
 });
 
@@ -86,14 +80,34 @@ const pageHeaderSchema = z.strictObject({
 });
 
 /* -------------------------------------------------------------------------- */
+/* Section registry keys                                                      */
+/* -------------------------------------------------------------------------- */
+
+export const SHARED_SECTION_KEYS = [
+  "trustBadges",
+  "collections",
+  "featuredProducts",
+  "editorialStory",
+  "stats",
+  "reviews",
+  "faq",
+  "team",
+  "cta",
+] as const;
+export type SharedSectionKey = (typeof SHARED_SECTION_KEYS)[number];
+
+export const HOME_SECTION_KEYS = ["hero", ...SHARED_SECTION_KEYS] as const;
+export const ABOUT_SECTION_KEYS = ["story", "values", ...SHARED_SECTION_KEYS] as const;
+
+/* -------------------------------------------------------------------------- */
 /* content/site.json                                                          */
 /* -------------------------------------------------------------------------- */
 
 const addressSchema = z.strictObject({
   street: text,
-  locality: z.string().trim(), // area / neighbourhood, may be ""
+  locality: z.string().trim(),
   city: text,
-  region: text, // state / province
+  region: text,
   postalCode: text,
   country: text,
   countryCode: z.string().regex(/^[A-Z]{2}$/, "ISO 3166-1 alpha-2, e.g. IN"),
@@ -103,6 +117,113 @@ const hoursSchema = z.strictObject({
   days: z.array(daySchema).min(1),
   opens: time24,
   closes: time24,
+});
+
+const storeUiSchema = z.strictObject({
+  bagLabel: text,
+  bagTitle: text,
+  bagEmpty: text,
+  bagEmptyCta: text,
+  wishlistLabel: text,
+  searchLabel: text,
+  addToBag: text,
+  addedToBag: text,
+  outOfStock: text,
+  inStock: text,
+  quickView: text,
+  viewDetails: text,
+  wishlistAdd: text,
+  wishlistRemove: text,
+  moveToBag: text,
+  remove: text,
+  quantity: text,
+  subtotal: text,
+  discount: text,
+  shipping: text,
+  freeShipping: text,
+  total: text,
+  proceedToCheckout: text,
+  continueShopping: text,
+  sizeChart: text,
+  askWhatsapp: text,
+  selectVariant: text,
+  skuLabel: text,
+  specificationsTitle: text,
+  careTitle: text,
+  relatedTitle: text,
+  allCategories: text,
+  allEditions: text,
+  filterCategory: text,
+  filterEdition: text,
+  clearFilters: text,
+  sortBy: text,
+  sortOptions: z.strictObject({
+    featured: text,
+    priceAsc: text,
+    priceDesc: text,
+    newest: text,
+  }),
+  showingResults: text,
+  previousPage: text,
+  nextPage: text,
+  searchPlaceholder: text,
+  searchNoResults: text,
+  coupon: z.strictObject({
+    label: text,
+    placeholder: text,
+    apply: text,
+    remove: text,
+    invalid: text,
+    minOrderError: text,
+    appliedPrefix: text,
+  }),
+  checkout: z.strictObject({
+    contactStep: text,
+    addressStep: text,
+    deliveryStep: text,
+    paymentStep: text,
+    placeOrder: text,
+    placingOrder: text,
+    emptyBag: text,
+    orderSummary: text,
+    fields: z.strictObject({
+      fullName: text,
+      phone: text,
+      email: text,
+      addressLine: text,
+      city: text,
+      state: text,
+      pincode: text,
+      notes: text,
+    }),
+    deliveryMethods: z.array(
+      z.strictObject({
+        id: text,
+        title: text,
+        subtitle: text,
+        fee: z.number().int().min(0),
+      }),
+    ),
+    paymentMethods: z.array(
+      z.strictObject({
+        id: text,
+        title: text,
+        subtitle: text,
+      }),
+    ),
+  }),
+  orderSuccess: z.strictObject({
+    eyebrow: text,
+    title: text,
+    subtitle: text,
+    referenceLabel: text,
+    itemsLabel: text,
+    deliveryLabel: text,
+    paymentLabel: text,
+    totalLabel: text,
+    backToShop: text,
+    contactConcierge: text,
+  }),
 });
 
 const uiSchema = z.strictObject({
@@ -121,7 +242,6 @@ const uiSchema = z.strictObject({
   getDirections: text,
   learnMore: text,
   viewAll: text,
-  backToServices: text,
   sampleBadge: text,
   externalLinkSuffix: text,
   contactInfo: z.strictObject({
@@ -200,11 +320,34 @@ const uiSchema = z.strictObject({
     message: text,
     cta: text,
   }),
+  store: storeUiSchema,
+});
+
+const blocksSchema = z.strictObject({
+  trustBadges: sectionCopySchema,
+  collections: sectionCopySchema,
+  featuredProducts: sectionCopySchema,
+  editorialStory: sectionCopySchema.extend({
+    paragraphs: z.array(text).min(1),
+    cta: linkSchema,
+    image: imageSchema,
+  }),
+  stats: sectionCopySchema,
+  reviews: sectionCopySchema,
+  faq: sectionCopySchema,
+  team: sectionCopySchema,
+  cta: z.strictObject({
+    title: text,
+    subtitle: text.optional(),
+    primary: linkSchema,
+    secondary: linkSchema.optional(),
+  }),
 });
 
 const pagesSchema = z.strictObject({
   home: z.strictObject({
     seo: pageSeoSchema,
+    sections: z.array(z.enum(HOME_SECTION_KEYS)).min(1),
     hero: z.strictObject({
       eyebrow: text.optional(),
       title: text,
@@ -214,21 +357,41 @@ const pagesSchema = z.strictObject({
       highlights: z.array(text).max(4),
       image: imageSchema.optional(),
     }),
-    services: sectionCopySchema,
-    stats: sectionCopySchema,
-    testimonials: sectionCopySchema,
-    video: sectionCopySchema,
-    faq: sectionCopySchema,
-    cta: z.strictObject({
-      title: text,
-      subtitle: text.optional(),
-      primary: linkSchema,
-      secondary: linkSchema.optional(),
-    }),
+  }),
+  shop: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    perPage: z.number().int().min(4).max(24),
+  }),
+  collections: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+  }),
+  product: z.strictObject({
+    seo: pageSeoSchema,
+  }),
+  checkout: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+  }),
+  orderSuccess: z.strictObject({
+    seo: pageSeoSchema,
+  }),
+  wishlist: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
+    emptyTitle: text,
+    emptySubtitle: text,
+    emptyCta: linkSchema,
+  }),
+  search: z.strictObject({
+    seo: pageSeoSchema,
+    header: pageHeaderSchema,
   }),
   about: z.strictObject({
     seo: pageSeoSchema,
     header: pageHeaderSchema,
+    sections: z.array(z.enum(ABOUT_SECTION_KEYS)).min(1),
     story: z.strictObject({
       title: text,
       paragraphs: z.array(text).min(1),
@@ -239,21 +402,6 @@ const pagesSchema = z.strictObject({
         .array(z.strictObject({ icon: iconName, title: text, description: text }))
         .max(6),
     }),
-    team: sectionCopySchema,
-    stats: sectionCopySchema,
-  }),
-  services: z.strictObject({
-    seo: pageSeoSchema,
-    header: pageHeaderSchema,
-    detail: z.strictObject({
-      featuresTitle: text,
-      ctaTitle: text,
-      ctaSubtitle: text.optional(),
-    }),
-  }),
-  gallery: z.strictObject({
-    seo: pageSeoSchema,
-    header: pageHeaderSchema,
   }),
   faq: z.strictObject({
     seo: pageSeoSchema,
@@ -268,12 +416,35 @@ const pagesSchema = z.strictObject({
   }),
 });
 
+const storeConfigSchema = z.strictObject({
+  currency: text,
+  currencyLocale: text,
+  freeShippingThreshold: z.number().int().min(0),
+  standardShippingFee: z.number().int().min(0),
+  whatsappProductTemplate: text,
+  inquirySubjects: z.array(text).min(1),
+  trustStrip: z
+    .array(
+      z.strictObject({
+        icon: iconName,
+        label: text,
+      }),
+    )
+    .min(2)
+    .max(5),
+  sizeChart: z.strictObject({
+    title: text,
+    subtitle: text,
+    columns: z.array(text).min(2),
+    rows: z.array(z.array(text).min(2)).min(1),
+    note: text,
+  }),
+});
+
 export const siteSchema = z.strictObject({
-  /** Canonical production origin, no trailing slash. Used for canonical URLs, sitemap, OG. */
   url: z
     .url({ protocol: /^https?$/ })
     .refine((v) => !v.endsWith("/"), "No trailing slash, e.g. https://example.com"),
-  /** BCP 47 locale for <html lang> and Open Graph, e.g. en-IN. */
   locale: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/, "e.g. en or en-IN"),
   business: z.strictObject({
     name: text,
@@ -281,20 +452,14 @@ export const siteSchema = z.strictObject({
     tagline: text,
     description: text.max(500),
     category: z.enum(BUSINESS_CATEGORIES),
-    /** Optional schema.org type override, e.g. "Dentist". Wins over the category mapping. */
     schemaType: text.optional(),
     foundedYear: z.number().int().min(1800).max(2100).optional(),
-    /** schema.org priceRange, e.g. "₹₹" */
     priceRange: text.optional(),
-    /** Optional logo. If omitted, the business name is shown as text. */
     logo: imageSchema.optional(),
   }),
   contact: z.strictObject({
-    /** Display format, e.g. "+91 98765 43210". tel: link is derived from it. */
     phone: text.regex(/^\+?[\d\s\-()]{7,20}$/, "Digits, spaces, +, -, ( ) only"),
-    /** Digits only with country code, no +, e.g. 919876543210. */
     whatsapp: z.string().regex(/^\d{8,15}$/, "Digits only incl. country code, no +"),
-    /** Prefilled WhatsApp message. {name} is replaced with the business name. */
     whatsappMessage: text,
     email: z.email(),
     address: addressSchema,
@@ -303,7 +468,6 @@ export const siteSchema = z.strictObject({
       lng: z.number().min(-180).max(180),
     }),
     hours: z.array(hoursSchema),
-    /** Optional free text under the hours, e.g. "Open on public holidays by appointment". */
     hoursNote: text.optional(),
   }),
   social: z.array(
@@ -315,7 +479,6 @@ export const siteSchema = z.strictObject({
   ),
   youtube: z.strictObject({
     channelUrl: z.url({ protocol: /^https$/ }).optional(),
-    /** 11-character YouTube video id shown on the home page. Omit to hide the video section. */
     featuredVideoId: z
       .string()
       .regex(/^[\w-]{11}$/, "11-character YouTube video id")
@@ -329,11 +492,9 @@ export const siteSchema = z.strictObject({
   footer: z.strictObject({
     about: text,
     columns: z.array(z.strictObject({ title: text, links: z.array(linkSchema).min(1) })).max(3),
-    /** {year} and {name} are replaced at build time. */
     copyright: text,
   }),
   seo: z.strictObject({
-    /** Must contain %s, e.g. "%s | Business Name". */
     titleTemplate: text.refine((v) => v.includes("%s"), "Must contain %s"),
     defaultTitle: text,
     description: text.max(300),
@@ -342,7 +503,6 @@ export const siteSchema = z.strictObject({
       .string()
       .regex(/^@\w{1,15}$/, "e.g. @business")
       .optional(),
-    /** true = ask search engines not to index (demo / staging sites). */
     noindex: z.boolean(),
   }),
   compliance: z.strictObject({
@@ -354,7 +514,6 @@ export const siteSchema = z.strictObject({
       shipping: z.boolean(),
     }),
     legalLastUpdated: z.iso.date(),
-    /** City/state whose courts have jurisdiction, used in the terms page. */
     jurisdiction: text,
     gstin: text.optional(),
     grievanceOfficer: z
@@ -365,7 +524,6 @@ export const siteSchema = z.strictObject({
       .optional(),
   }),
   features: z.strictObject({
-    /** Lite mode: disables smooth scroll and reveal animations (for low-end/fast sites). */
     lite: z.boolean(),
     smoothScroll: z.boolean(),
     whatsappButton: z.boolean(),
@@ -374,6 +532,7 @@ export const siteSchema = z.strictObject({
   }),
   theme: z.strictObject({
     defaultMode: z.enum(["light", "dark", "system"]),
+    colorPreset: z.enum(COLOR_PRESET_NAMES),
   }),
   demoBadge: z.strictObject({
     enabled: z.boolean(),
@@ -381,18 +540,18 @@ export const siteSchema = z.strictObject({
     href: z.url({ protocol: /^https$/ }),
   }),
   forms: z.strictObject({
-    /**
-     * Optional HTTPS endpoint that receives contact form JSON via POST
-     * (e.g. a form service). Empty = stub mode: nothing is sent.
-     */
     endpoint: z.union([z.literal(""), z.url({ protocol: /^https$/ })]),
   }),
+  store: storeConfigSchema,
+  blocks: blocksSchema,
   pages: pagesSchema,
   ui: uiSchema,
 });
 
 export type Site = z.infer<typeof siteSchema>;
 export type UiStrings = Site["ui"];
+export type StoreUi = UiStrings["store"];
+export type StoreConfig = Site["store"];
 export type Link = z.infer<typeof linkSchema>;
 export type ImageData = z.infer<typeof imageSchema>;
 export type SectionCopy = z.infer<typeof sectionCopySchema>;
@@ -403,21 +562,81 @@ export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number];
 /* data/*.json                                                                */
 /* -------------------------------------------------------------------------- */
 
-/** `sample: true` marks placeholder content that must be replaced before a site goes live. */
 const sample = z.boolean();
 
-export const serviceSchema = z.strictObject({
+export const ILLUSTRATION_KEYS = [
+  "rainbow",
+  "puzzle",
+  "plush",
+  "rocket",
+  "palette",
+  "kite",
+] as const;
+
+export const ACCENT_TONE_KEYS = [
+  "amber",
+  "coral",
+  "sky",
+  "mint",
+  "lavender",
+  "lemon",
+] as const;
+
+export const collectionSchema = z.strictObject({
   slug,
   title: text,
-  summary: text.max(200),
-  description: z.array(text).min(1),
-  icon: iconName,
-  image: imageSchema.optional(),
-  features: z.array(text),
-  /** Display string, e.g. "From ₹999". Omit to hide. */
-  price: text.optional(),
+  subtitle: text,
+  description: text,
+  image: imageSchema,
+  illustration: z.enum(ILLUSTRATION_KEYS).optional(),
+  accentTone: z.enum(ACCENT_TONE_KEYS).optional(),
   featured: z.boolean(),
   seo: pageSeoSchema.optional(),
+});
+
+export const productVariantSchema = z.strictObject({
+  id: text,
+  label: text,
+  edition: text,
+  size: text,
+  priceDelta: z.number().int(),
+  skuSuffix: text,
+  inStock: z.boolean(),
+});
+
+export const productSchema = z.strictObject({
+  slug,
+  sku: text,
+  title: text,
+  subtitle: text,
+  collection: slug,
+  category: text,
+  price: z.number().int().positive(),
+  compareAtPrice: z.number().int().positive().optional(),
+  badge: text.optional(),
+  inStock: z.boolean(),
+  featured: z.boolean(),
+  images: z.array(imageSchema).min(2),
+  variants: z.array(productVariantSchema).min(1),
+  specs: z.array(z.strictObject({ label: text, value: text })).min(1),
+  description: z.array(text).min(1),
+  care: z.array(text).min(1),
+  relatedSlugs: z.array(slug).optional(),
+  seo: pageSeoSchema.optional(),
+});
+
+export const couponSchema = z.strictObject({
+  code: text,
+  type: z.enum(["percent", "flat"]),
+  value: z.number().int().positive(),
+  minOrder: z.number().int().min(0),
+  label: text,
+});
+
+export const trustBadgeSchema = z.strictObject({
+  icon: iconName,
+  title: text,
+  description: text,
 });
 
 export const teamMemberSchema = z.strictObject({
@@ -441,28 +660,29 @@ export const faqSchema = z.strictObject({
   answer: text,
 });
 
-export const galleryItemSchema = imageSchema.extend({
-  caption: text.optional(),
-});
-
 export const statSchema = z.strictObject({
   value: text,
   label: text,
   sample,
 });
 
-export const servicesSchema = z.array(serviceSchema);
+export const collectionsSchema = z.array(collectionSchema);
+export const productsSchema = z.array(productSchema);
+export const couponsSchema = z.array(couponSchema);
+export const trustBadgesSchema = z.array(trustBadgeSchema);
 export const teamSchema = z.array(teamMemberSchema);
 export const testimonialsSchema = z.array(testimonialSchema);
 export const faqsSchema = z.array(faqSchema);
-export const gallerySchema = z.array(galleryItemSchema);
 export const statsSchema = z.array(statSchema);
 
-export type Service = z.infer<typeof serviceSchema>;
+export type Collection = z.infer<typeof collectionSchema>;
+export type Product = z.infer<typeof productSchema>;
+export type ProductVariant = z.infer<typeof productVariantSchema>;
+export type Coupon = z.infer<typeof couponSchema>;
+export type TrustBadge = z.infer<typeof trustBadgeSchema>;
 export type TeamMember = z.infer<typeof teamMemberSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;
 export type Faq = z.infer<typeof faqSchema>;
-export type GalleryItem = z.infer<typeof galleryItemSchema>;
 export type Stat = z.infer<typeof statSchema>;
 
 /* -------------------------------------------------------------------------- */
@@ -505,10 +725,6 @@ export type LegalPage = Legal["pages"][number];
 /* Forms                                                                      */
 /* -------------------------------------------------------------------------- */
 
-/**
- * Error messages are codes (keys of ui.form.errors in site.json), not text,
- * so the same schema works on client and server and copy stays in JSON.
- */
 export type FormErrorCode = keyof UiStrings["form"]["errors"];
 const err = (code: FormErrorCode) => ({ error: code });
 
@@ -523,7 +739,6 @@ export const contactFormSchema = z.object({
   service: z.string().max(120, err("tooLong")),
   message: z.string().trim().min(1, err("required")).min(10, err("tooShort")).max(2000, err("tooLong")),
   consent: z.boolean().refine((v) => v, err("consent")),
-  /** Honeypot: real users never fill this hidden field. */
   company: z.string().max(0).optional(),
 });
 

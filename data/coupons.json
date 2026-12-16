@@ -1,0 +1,16 @@
+[
+  {
+    "code": "PLAY10",
+    "type": "percent",
+    "value": 10,
+    "minOrder": 999,
+    "label": "10% off orders above Rs. 999"
+  },
+  {
+    "code": "TOYBOX200",
+    "type": "flat",
+    "value": 200,
+    "minOrder": 1999,
+    "label": "Rs. 200 off orders above Rs. 1,999"
+  }
+]

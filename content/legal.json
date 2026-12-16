@@ -123,24 +123,25 @@
     },
     {
       "key": "refund",
-      "slug": "refund-policy",
-      "title": "Refund and cancellation policy",
-      "description": "How cancellations and refunds work at {{business.name}}.",
+      "slug": "returns",
+      "title": "Returns, exchange & buyback policy",
+      "description": "How 15-day returns, exchanges, and lifetime gold buyback work at {{business.name}}.",
       "intro": [
-        "We want you to be happy with our service. This policy explains how cancellations and refunds work."
+        "Every piece from {{business.name}} is crafted to heirloom standards. This policy explains how returns, exchanges, and lifetime buyback work."
       ],
       "sections": [
         {
-          "heading": "Cancellations",
+          "heading": "15-Day Return & Exchange",
           "paragraphs": [
-            "You can cancel or reschedule a booking free of charge by informing us in advance by phone, WhatsApp or email."
+            "Unworn, non-customised jewellery with intact security tags, original invoice, and BIS/IGI certificates may be returned or exchanged within 15 days of delivery.",
+            "To initiate a return, email {{contact.email}} or message our concierge on WhatsApp at {{contact.phone}}. We arrange complimentary insured reverse pickup."
           ]
         },
         {
-          "heading": "Refunds",
+          "heading": "Refunds & Lifetime Buyback",
           "paragraphs": [
-            "If you are not satisfied with a service, contact us within 7 days at {{contact.email}}. We will review your request and, where appropriate, redo the work or issue a full or partial refund.",
-            "Approved refunds are made to the original payment method, usually within 7 to 10 working days."
+            "Approved refunds are credited to your original payment method within 7 working days after quality inspection.",
+            "We also offer a 100% prevailing gold-rate exchange and lifetime buyback on all hallmarked gold pieces."
           ]
         },
         {
@@ -153,29 +154,29 @@
     },
     {
       "key": "shipping",
-      "slug": "shipping-policy",
-      "title": "Shipping and delivery policy",
-      "description": "How {{business.name}} ships and delivers orders.",
+      "slug": "shipping",
+      "title": "Insured shipping & delivery policy",
+      "description": "How {{business.name}} packs, insures, and delivers orders across India.",
       "intro": [
-        "This policy applies to products ordered from {{business.name}}."
+        "This policy applies to all jewellery orders placed with {{business.name}}."
       ],
       "sections": [
         {
-          "heading": "Delivery areas and timelines",
+          "heading": "Insured Armoured Logistics",
           "paragraphs": [
-            "We deliver within India. Orders are usually dispatched within 2 working days and delivered within 3 to 7 working days, depending on location."
+            "Every order is 100% insured in transit and dispatched in tamper-evident packaging via specialised jewellery couriers. Ready-to-ship pieces dispatch within 2 working days and arrive in 3 to 6 working days."
           ]
         },
         {
-          "heading": "Shipping charges",
+          "heading": "Shipping Charges",
           "paragraphs": [
-            "Any shipping charges are shown before you confirm your order."
+            "Insured standard delivery is complimentary on orders above ₹25,000. Applicable shipping fees for smaller orders are shown clearly in your bag and at checkout."
           ]
         },
         {
-          "heading": "Damaged or missing items",
+          "heading": "Damaged or Tampered Packaging",
           "paragraphs": [
-            "If your order arrives damaged or incomplete, contact us within 48 hours at {{contact.email}} with photos and your order details."
+            "Please do not accept a parcel if the outer tamper-evident seal appears broken. Contact us immediately at {{contact.email}} or {{contact.phone}}."
           ]
         },
         {

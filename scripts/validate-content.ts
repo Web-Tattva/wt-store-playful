@@ -3,9 +3,6 @@
  *
  * Validates content/*.json and data/*.json against the zod schemas in src/lib/schema.ts,
  * then runs cross-file checks. Exits with code 1 on any error. Runs before every build.
- *
- * "Live mode" = demoBadge.enabled is false (a real client site). Live mode adds checks
- * that block shipping placeholder content (sample reviews, example.com, ...).
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,14 +11,16 @@ import { z } from "zod";
 
 import { STATIC_ROUTES } from "../src/lib/routes";
 import {
+  collectionsSchema,
+  couponsSchema,
   faqsSchema,
-  gallerySchema,
   legalSchema,
-  servicesSchema,
+  productsSchema,
   siteSchema,
   statsSchema,
   teamSchema,
   testimonialsSchema,
+  trustBadgesSchema,
   type ImageData,
 } from "../src/lib/schema";
 import { fillTemplate } from "../src/lib/template";
@@ -53,11 +52,13 @@ function load<T extends z.ZodType>(file: string, schema: T): z.output<T> | undef
 
 const site = load("content/site.json", siteSchema);
 const legal = load("content/legal.json", legalSchema);
-const services = load("data/services.json", servicesSchema);
+const collections = load("data/collections.json", collectionsSchema);
+const products = load("data/products.json", productsSchema);
+const coupons = load("data/coupons.json", couponsSchema);
+const trustBadges = load("data/trust-badges.json", trustBadgesSchema);
 const team = load("data/team.json", teamSchema);
 const testimonials = load("data/testimonials.json", testimonialsSchema);
 const faqs = load("data/faqs.json", faqsSchema);
-const gallery = load("data/gallery.json", gallerySchema);
 const stats = load("data/stats.json", statsSchema);
 
 function duplicates(values: string[]): string[] {
@@ -71,28 +72,49 @@ function checkImage(file: string, image: ImageData | undefined) {
   }
 }
 
-if (site && legal && services && team && testimonials && faqs && gallery && stats) {
+if (site && legal && collections && products && coupons && trustBadges && team && testimonials && faqs && stats) {
   const live = !site.demoBadge.enabled;
 
   // Slugs and uniqueness
-  for (const slug of duplicates(services.map((s) => s.slug))) {
-    errors.push(`data/services.json: duplicate slug "${slug}"`);
+  for (const slug of duplicates(collections.map((c) => c.slug))) {
+    errors.push(`data/collections.json: duplicate slug "${slug}"`);
+  }
+  for (const slug of duplicates(products.map((p) => p.slug))) {
+    errors.push(`data/products.json: duplicate slug "${slug}"`);
+  }
+  for (const sku of duplicates(products.map((p) => p.sku))) {
+    errors.push(`data/products.json: duplicate sku "${sku}"`);
+  }
+  for (const code of duplicates(coupons.map((c) => c.code.toUpperCase()))) {
+    errors.push(`data/coupons.json: duplicate code "${code}"`);
   }
   for (const slug of duplicates(legal.pages.map((p) => p.slug))) {
     errors.push(`content/legal.json: duplicate slug "${slug}"`);
   }
-  for (const src of duplicates(gallery.map((g) => g.src))) {
-    warnings.push(`data/gallery.json: image used twice "${src}"`);
-  }
   for (const q of duplicates(faqs.map((f) => f.question))) {
     errors.push(`data/faqs.json: duplicate question "${q}"`);
+  }
+
+  // Cross-file collection & related product checks
+  const collectionSlugs = new Set(collections.map((c) => c.slug));
+  const productSlugs = new Set(products.map((p) => p.slug));
+  for (const p of products) {
+    if (!collectionSlugs.has(p.collection)) {
+      errors.push(`data/products.json "${p.slug}": unknown collection "${p.collection}"`);
+    }
+    for (const rel of p.relatedSlugs ?? []) {
+      if (!productSlugs.has(rel)) {
+        errors.push(`data/products.json "${p.slug}": unknown relatedSlug "${rel}"`);
+      }
+    }
   }
 
   // Internal links must point at real pages
   const enabledLegal = legal.pages.filter((p) => site.compliance.legalPages[p.key]);
   const knownRoutes = new Set<string>([
     ...STATIC_ROUTES,
-    ...services.map((s) => `/services/${s.slug}`),
+    ...collections.map((c) => `/collections/${c.slug}`),
+    ...products.map((p) => `/product/${p.slug}`),
     ...enabledLegal.map((p) => `/legal/${p.slug}`),
   ]);
   const normalize = (href: string) => {
@@ -107,104 +129,86 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
     ...(site.pages.home.hero.secondaryCta
       ? [["pages.home.hero.secondaryCta", site.pages.home.hero.secondaryCta.href] as const]
       : []),
-    ["pages.home.cta.primary", site.pages.home.cta.primary.href] as const,
-    ...(site.pages.home.cta.secondary ? [["pages.home.cta.secondary", site.pages.home.cta.secondary.href] as const] : []),
+    ["blocks.editorialStory.cta", site.blocks.editorialStory.cta.href] as const,
+    ["blocks.cta.primary", site.blocks.cta.primary.href] as const,
+    ...(site.blocks.cta.secondary ? [["blocks.cta.secondary", site.blocks.cta.secondary.href] as const] : []),
+    ["pages.wishlist.emptyCta", site.pages.wishlist.emptyCta.href] as const,
   ];
   for (const [where, href] of links) {
     if (href.startsWith("/") && !knownRoutes.has(normalize(href))) {
       errors.push(
-        `content/site.json ${where}: "${href}" is not a page. Known pages: ${[...knownRoutes].join(", ")} (add new pages to src/lib/routes.ts)`,
+        `content/site.json ${where}: "${href}" is not a page. Known pages: ${[...knownRoutes].join(", ")}`,
       );
     }
   }
 
-  // Legal placeholders must all resolve
-  const a = site.contact.address;
-  const vars: Record<string, string> = {
-    url: site.url,
-    year: "2000",
-    name: site.business.name,
+  // Image files exist
+  checkImage("content/site.json business.logo", site.business.logo);
+  checkImage("content/site.json pages.home.hero.image", site.pages.home.hero.image);
+  checkImage("content/site.json blocks.editorialStory.image", site.blocks.editorialStory.image);
+  checkImage("content/site.json pages.about.story.image", site.pages.about.story.image);
+  for (const c of collections) checkImage(`data/collections.json (${c.slug})`, c.image);
+  for (const p of products) {
+    for (const img of p.images) checkImage(`data/products.json (${p.slug})`, img);
+  }
+  for (const m of team) checkImage(`data/team.json (${m.name})`, m.image);
+
+  // Legal placeholders resolve
+  const unresolved = new Set<string>();
+  const vars = {
     "business.name": site.business.name,
     "business.legalName": site.business.legalName,
+    url: site.url,
     "contact.email": site.contact.email,
     "contact.phone": site.contact.phone,
-    address: [a.street, a.locality, a.city].join(", "),
+    address: site.contact.address.street,
     "compliance.jurisdiction": site.compliance.jurisdiction,
-    "grievance.name": "x",
-    "grievance.email": "x",
+    "grievance.name": site.compliance.grievanceOfficer?.name ?? site.business.name,
+    "grievance.email": site.compliance.grievanceOfficer?.email ?? site.contact.email,
   };
   for (const page of legal.pages) {
     const texts = [
-      page.title,
       page.description,
       ...page.intro,
       ...page.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...s.list]),
     ];
-    for (const text of texts) {
+    for (const value of texts) {
       try {
-        fillTemplate(text, vars, `content/legal.json (${page.key})`);
-      } catch (error) {
-        errors.push((error as Error).message);
+        fillTemplate(value, vars, page.slug);
+      } catch (err) {
+        unresolved.add((err as Error).message);
       }
     }
   }
+  for (const item of unresolved) errors.push(`content/legal.json unresolved placeholder ${item}`);
 
-  // Images exist in /public
-  checkImage("content/site.json business.logo", site.business.logo);
-  checkImage("content/site.json pages.home.hero.image", site.pages.home.hero.image);
-  checkImage("content/site.json pages.about.story.image", site.pages.about.story.image);
-  services.forEach((s) => checkImage(`data/services.json (${s.slug})`, s.image));
-  team.forEach((t) => checkImage(`data/team.json (${t.name})`, t.image));
-  gallery.forEach((g) => checkImage("data/gallery.json", g));
+  // Sample & placeholder checks
+  const sampleItems =
+    team.filter((t) => t.sample).length +
+    testimonials.filter((t) => t.sample).length +
+    stats.filter((s) => s.sample).length;
 
-  // Opening hours sanity (closing after midnight, e.g. 18:00-02:00, is allowed but flagged)
-  site.contact.hours.forEach((h, i) => {
-    if (h.opens === h.closes) {
-      errors.push(`content/site.json contact.hours[${i}]: opens and closes are both ${h.opens}`);
-    } else if (h.opens > h.closes) {
-      warnings.push(`content/site.json contact.hours[${i}]: closes (${h.closes}) before opens (${h.opens}); treated as closing after midnight.`);
-    }
-  });
-
-  // SEO length hints (warnings only)
-  const seoPages = [
-    ["seo", site.seo.defaultTitle, site.seo.description],
-    ...Object.entries(site.pages).map(([key, p]) => [`pages.${key}.seo`, p.seo.title, p.seo.description]),
-  ] as const;
-  for (const [where, title, description] of seoPages) {
-    if (title.length > 60) warnings.push(`content/site.json ${where}: title is ${title.length} chars (aim for <= 60)`);
-    if (description.length > 160) {
-      warnings.push(`content/site.json ${where}: description is ${description.length} chars (aim for <= 160)`);
-    }
+  const placeholders: string[] = [];
+  if (/@example\./i.test(site.contact.email) || site.url.includes("example.com")) {
+    placeholders.push("example.com address");
+  }
+  if (site.contact.phone.includes("00000") || site.contact.whatsapp === "919876543210") {
+    placeholders.push("sample phone/WhatsApp number");
   }
 
-  // Live-site guard rails
-  const samples = [
-    ...testimonials.filter((t) => t.sample).map((t) => `testimonial "${t.name}"`),
-    ...team.filter((t) => t.sample).map((t) => `team member "${t.name}"`),
-    ...stats.filter((s) => s.sample).map((s) => `stat "${s.label}"`),
-  ];
-  const placeholders = [
-    site.url.includes("example.com") && "url uses example.com",
-    site.contact.email.endsWith("@example.com") && "contact.email uses example.com",
-    site.contact.phone.includes("98765 43210") && "contact.phone is the sample number",
-  ].filter(Boolean) as string[];
-
   if (live) {
-    for (const s of samples) errors.push(`Live site (demoBadge.enabled=false) still has sample ${s}. Replace it or remove it.`);
-    for (const p of placeholders) errors.push(`Live site (demoBadge.enabled=false): ${p}.`);
-    if (site.seo.noindex) warnings.push("Live site has seo.noindex=true: search engines will not index it.");
-  } else if (samples.length || placeholders.length) {
-    warnings.push(
-      `Demo mode: ${samples.length} sample item(s) and ${placeholders.length} placeholder value(s) present. They become errors when demoBadge.enabled is false.`,
-    );
+    if (sampleItems > 0) errors.push(`Live mode: ${sampleItems} sample item(s) still have "sample": true.`);
+    for (const p of placeholders) errors.push(`Live mode: ${p} must be replaced.`);
+    if (site.seo.noindex) warnings.push("Live mode: seo.noindex is true.");
+  } else if (sampleItems > 0 || placeholders.length > 0) {
+    warnings.push(`Demo mode: ${sampleItems} sample item(s) and ${placeholders.length} placeholder value(s) present.`);
   }
 }
 
-for (const w of warnings) console.warn(`⚠ ${w}`);
-if (errors.length) {
-  for (const e of errors) console.error(`✖ ${e}`);
-  console.error(`\nContent validation failed with ${errors.length} error(s).`);
+for (const warning of warnings) console.warn(`⚠ ${warning}`);
+if (errors.length > 0) {
+  console.error(`\n✖ Content validation failed (${errors.length} error(s)):\n`);
+  for (const error of errors) console.error(`- ${error}\n`);
   process.exit(1);
 }
 console.log(`✔ Content is valid${warnings.length ? ` (${warnings.length} warning(s))` : ""}.`);

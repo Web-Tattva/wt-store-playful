@@ -1,0 +1,588 @@
+[
+  {
+    "slug": "neem-stacking-rainbow",
+    "sku": "TTB-WD-101",
+    "title": "Neem Wood Stacking Rainbow",
+    "subtitle": "8-arch open-ended Montessori balancer",
+    "collection": "wooden-toys",
+    "category": "Wooden & Montessori",
+    "price": 1299,
+    "compareAtPrice": 1599,
+    "badge": "Bestseller",
+    "inStock": true,
+    "featured": true,
+    "images": [
+      {
+        "src": "/images/col-wooden.webp",
+        "alt": "Eight-piece colorful wooden stacking rainbow with pastel blocks",
+        "width": 864,
+        "height": 1152
+      },
+      {
+        "src": "/images/hero-toys.webp",
+        "alt": "Wooden stacking rainbow arranged with playroom toys on table",
+        "width": 1344,
+        "height": 756
+      }
+    ],
+    "variants": [
+      {
+        "id": "rainbow-8pc",
+        "label": "8-Arch Classic (Ages 1+)",
+        "edition": "Classic Rainbow",
+        "size": "8 Arches",
+        "priceDelta": 0,
+        "skuSuffix": "8PC",
+        "inStock": true
+      },
+      {
+        "id": "rainbow-12pc",
+        "label": "12-Arch Giant (Ages 2+)",
+        "edition": "Pastel Giant",
+        "size": "12 Arches",
+        "priceDelta": 600,
+        "skuSuffix": "12PC",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      { "label": "Material", "value": "Seasoned Indian Neem Wood" },
+      { "label": "Finish", "value": "Food-grade water-based vegetable dyes" },
+      { "label": "Recommended Age", "value": "12 months to 6 years" },
+      { "label": "Safety", "value": "BIS & EN-71 certified, rounded edges" }
+    ],
+    "description": [
+      "Hand-crafted from sustainably harvested Indian neem wood, our signature stacking rainbow invites toddlers and older kids to nest, balance, build tunnels, and invent stories.",
+      "Each arch is sanded silky smooth and finished with matte, saliva-safe vegetable pigments so little hands get grip without splinters."
+    ],
+    "care": [
+      "Wipe clean with a slightly damp cloth and mild soap.",
+      "Air dry away from direct afternoon sunlight.",
+      "Do not soak or submerge in water."
+    ],
+    "relatedSlugs": ["channapatna-express-train", "pastel-castle-blocks", "sunny-bee-crayons"]
+  },
+  {
+    "slug": "channapatna-express-train",
+    "sku": "TTB-WD-104",
+    "title": "Channapatna Express Wooden Train",
+    "subtitle": "3-coach pull-along locomotive with pegged passengers",
+    "collection": "wooden-toys",
+    "category": "Wooden & Montessori",
+    "price": 1499,
+    "badge": "Handcrafted",
+    "inStock": true,
+    "featured": true,
+    "images": [
+      {
+        "src": "/images/prod-wooden-train.webp",
+        "alt": "Wooden toy train engine and carriages on track",
+        "width": 960,
+        "height": 639
+      },
+      {
+        "src": "/images/prod-wooden-car.webp",
+        "alt": "Hand-turned wooden vehicle toy close-up",
+        "width": 1024,
+        "height": 712
+      }
+    ],
+    "variants": [
+      {
+        "id": "train-3coach",
+        "label": "3-Coach Starter Set (Ages 2+)",
+        "edition": "Classic Rainbow",
+        "size": "3 Coaches",
+        "priceDelta": 0,
+        "skuSuffix": "3C",
+        "inStock": true
+      },
+      {
+        "id": "train-track",
+        "label": "Train + 16pc Track Loop",
+        "edition": "Deluxe Track",
+        "size": "19 Pieces",
+        "priceDelta": 850,
+        "skuSuffix": "TRK",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      { "label": "Origin", "value": "Channapatna Artisan Collective, Karnataka" },
+      { "label": "Material", "value": "Wrightia tinctoria (ivory wood) & lac" },
+      { "label": "Recommended Age", "value": "2 to 6 years" },
+      { "label": "Coupling", "value": "Child-safe magnetic & peg hitches" }
+    ],
+    "description": [
+      "Turned on traditional lathes by Channapatna artisans, this colourful pull-along train features smooth-rolling beech wheels and detachable carriages.",
+      "Encourages gross motor play, colour sorting, and imaginative station-master storytelling."
+    ],
+    "care": [
+      "Dust with a soft dry cloth.",
+      "Keep magnetic connectors dry and free of sand."
+    ],
+    "relatedSlugs": ["neem-stacking-rainbow", "skyline-brick-builders", "pastel-castle-blocks"]
+  },
+  {
+    "slug": "pastel-castle-blocks",
+    "sku": "TTB-ST-201",
+    "title": "Pastel Castle 48-Block Set",
+    "subtitle": "Architectural arches, pillars & turrets in cotton drawstring bag",
+    "collection": "stem-kits",
+    "category": "STEM & Building",
+    "price": 1799,
+    "compareAtPrice": 2199,
+    "badge": "Top Rated",
+    "inStock": true,
+    "featured": true,
+    "images": [
+      {
+        "src": "/images/prod-blocks.webp",
+        "alt": "Colorful wooden and pastel building blocks stacked high",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/images/col-stem.webp",
+        "alt": "Bright interlocking building bricks arranged for STEM play",
+        "width": 1024,
+        "height": 647
+      }
+    ],
+    "variants": [
+      {
+        "id": "blocks-48",
+        "label": "48-Piece Castle Bag",
+        "edition": "Pastel Giant",
+        "size": "48 Pieces",
+        "priceDelta": 0,
+        "skuSuffix": "48P",
+        "inStock": true
+      },
+      {
+        "id": "blocks-80",
+        "label": "80-Piece Architect Crate",
+        "edition": "Deluxe Track",
+        "size": "80 Pieces",
+        "priceDelta": 700,
+        "skuSuffix": "80P",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      { "label": "Pieces", "value": "48 solid blocks + 100% cotton storage sack" },
+      { "label": "Skills", "value": "Spatial reasoning, balance, early geometry" },
+      { "label": "Recommended Age", "value": "2 to 8 years" }
+    ],
+    "description": [
+      "From towering havelis to bridges for toy trains, these chunky geometric blocks are proportioned so every wall lines up cleanly.",
+      "Includes a washable unbleached cotton storage bag with cheerful printed handles."
+    ],
+    "care": [
+      "Spot clean blocks with a damp cloth.",
+      "Machine wash the cotton storage bag on gentle cycle."
+    ],
+    "relatedSlugs": ["neem-stacking-rainbow", "skyline-brick-builders", "channapatna-express-train"]
+  },
+  {
+    "slug": "skyline-brick-builders",
+    "sku": "TTB-ST-205",
+    "title": "Skyline 120pc Interlocking Builders",
+    "subtitle": "Chunky snap-fit STEM bricks with wheels & gears",
+    "collection": "stem-kits",
+    "category": "STEM & Building",
+    "price": 1599,
+    "badge": "New",
+    "inStock": true,
+    "featured": true,
+    "images": [
+      {
+        "src": "/images/col-stem.webp",
+        "alt": "Bright interlocking STEM building bricks",
+        "width": 1024,
+        "height": 647
+      },
+      {
+        "src": "/images/prod-blocks.webp",
+        "alt": "Colorful building blocks ready for construction play",
+        "width": 960,
+        "height": 640
+      }
+    ],
+    "variants": [
+      {
+        "id": "bricks-120",
+        "label": "120-Piece Tub (Ages 4+)",
+        "edition": "Classic Rainbow",
+        "size": "120 Pieces",
+        "priceDelta": 0,
+        "skuSuffix": "120",
+        "inStock": true
+      },
+      {
+        "id": "bricks-240",
+        "label": "240-Piece Studio Box (Ages 5+)",
+        "edition": "Deluxe Track",
+        "size": "240 Pieces",
+        "priceDelta": 900,
+        "skuSuffix": "240",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      { "label": "Material", "value": "BPA-free recyclable ABS" },
+      { "label": "Includes", "value": "Bricks, 4 rolling axles, 6 gears & idea booklet" },
+      { "label": "Recommended Age", "value": "4 to 10 years" }
+    ],
+    "description": [
+      "Build rolling buggies, spinning windmills, and colourful towers with snap-fit bricks that click firmly together without hurting small fingers.",
+      "Comes with an illustrated 20-project idea booklet for independent screen-free building."
+    ],
+    "care": [
+      "Rinse bricks in warm soapy water inside a mesh laundry bag and air dry."
+    ],
+    "relatedSlugs": ["pastel-castle-blocks", "india-explorer-puzzle", "monsoon-tabletop-quest"]
+  },
+  {
+    "slug": "mango-teddy-buddy",
+    "sku": "TTB-PL-301",
+    "title": "Mango Bear Organic Plush",
+    "subtitle": "Soft-spun organic cotton cuddle bear with stitched smile",
+    "collection": "plush-friends",
+    "category": "Plush & Cuddly",
+    "price": 999,
+    "compareAtPrice": 1199,
+    "badge": "Baby Safe",
+    "inStock": true,
+    "featured": true,
+    "images": [
+      {
+        "src": "/images/col-plush.webp",
+        "alt": "Soft plush teddy bear companion in warm playroom",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/images/prod-plush-home.webp",
+        "alt": "Cozy plush friend on sunlit nursery shelf",
+        "width": 960,
+        "height": 640
+      }
+    ],
+    "variants": [
+      {
+        "id": "bear-30cm",
+        "label": "30 cm Naptime Buddy (Ages 0+)",
+        "edition": "Organic Cotton",
+        "size": "30 cm",
+        "priceDelta": 0,
+        "skuSuffix": "30",
+        "inStock": true
+      },
+      {
+        "id": "bear-45cm",
+        "label": "45 cm Big Hug Edition",
+        "edition": "Organic Cotton",
+        "size": "45 cm",
+        "priceDelta": 450,
+        "skuSuffix": "45",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      { "label": "Outer Fabric", "value": "100% GOTS-certified organic cotton knit" },
+      { "label": "Filling", "value": "Hypoallergenic recycled micro-fibre" },
+      { "label": "Safety", "value": "Zero plastic buttons; 100% embroidered face" }
+    ],
+    "description": [
+      "Stitched from breathable organic cotton jersey, Mango Bear is weighted gently in the paws for comforting naptime cuddles.",
+      "Zero small detachable parts—safe from day one for newborns and toddlers."
+    ],
+    "care": [
+      "Machine wash cold on gentle cycle inside a pillowcase.",
+      "Air dry flat."
+    ],
+    "relatedSlugs": ["playroom-cuddle-trio", "neem-stacking-rainbow", "sunny-bee-crayons"]
+  },
+  {
+    "slug": "playroom-cuddle-trio",
+    "sku": "TTB-PL-304",
+    "title": "Playroom Cuddle Trio Gift Set",
+    "subtitle": "Elephant, tiger & songbird softies in keepsake box",
+    "collection": "plush-friends",
+    "category": "Plush & Cuddly",
+    "price": 1899,
+    "badge": "Gift Box",
+    "inStock": true,
+    "featured": false,
+    "images": [
+      {
+        "src": "/images/prod-plush-home.webp",
+        "alt": "Plush animal friends arranged in bright kids room",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/images/hero-toys.webp",
+        "alt": "Handcrafted elephant and tiger plushies on wooden table",
+        "width": 1344,
+        "height": 756
+      }
+    ],
+    "variants": [
+      {
+        "id": "trio-box",
+        "label": "3-Plush Gift Box (Ages 0+)",
+        "edition": "Organic Cotton",
+        "size": "Set of 3",
+        "priceDelta": 0,
+        "skuSuffix": "BOX",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      { "label": "Set Includes", "value": "Haathi Elephant, Sheru Tiger, Bulbul Bird" },
+      { "label": "Packaging", "value": "Illustrated reusable keepsake gift box" },
+      { "label": "Recommended Age", "value": "0 to 6 years" }
+    ],
+    "description": [
+      "Our most-gifted baby shower and first-birthday hamper: three palm-sized cotton softies inspired by Indian wildlife.",
+      "Arrives nestled in an illustrated keepsake box with a blank story card."
+    ],
+    "care": [
+      "Gentle cold machine wash; air dry."
+    ],
+    "relatedSlugs": ["mango-teddy-buddy", "neem-stacking-rainbow"]
+  },
+  {
+    "slug": "monsoon-tabletop-quest",
+    "sku": "TTB-BG-401",
+    "title": "Monsoon Tabletop Quest",
+    "subtitle": "2-in-1 illustrated family strategy & race board game",
+    "collection": "board-games",
+    "category": "Board Games & Puzzles",
+    "price": 1199,
+    "compareAtPrice": 1450,
+    "badge": "Family Pick",
+    "inStock": true,
+    "featured": true,
+    "images": [
+      {
+        "src": "/images/prod-boardgame.webp",
+        "alt": "Colorful family board game pieces and illustrated board",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/images/prod-playing-game.webp",
+        "alt": "Tabletop board game night with wooden tokens",
+        "width": 960,
+        "height": 640
+      }
+    ],
+    "variants": [
+      {
+        "id": "quest-std",
+        "label": "Standard Family Box (2–4 Players)",
+        "edition": "Classic Rainbow",
+        "size": "Ages 5+",
+        "priceDelta": 0,
+        "skuSuffix": "STD",
+        "inStock": true
+      },
+      {
+        "id": "quest-6p",
+        "label": "Party Edition (Up to 6 Players)",
+        "edition": "Deluxe Track",
+        "size": "Ages 5+",
+        "priceDelta": 350,
+        "skuSuffix": "6P",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      { "label": "Players", "value": "2 to 4 players (20 min playtime)" },
+      { "label": "Components", "value": "Double-sided board, 16 wooden tokens, 2 dice" },
+      { "label": "Recommended Age", "value": "5 to 99 years" }
+    ],
+    "description": [
+      "Skip the screens on rainy evenings! Race across paper-boat puddles on side A or flip the board for a cooperative spice-market treasure hunt on side B.",
+      "Easy 2-minute rules so grandparents and 5-year-olds play together effortlessly."
+    ],
+    "care": [
+      "Store wooden tokens in the included cotton pouch.",
+      "Wipe board with a dry cloth."
+    ],
+    "relatedSlugs": ["india-explorer-puzzle", "skyline-brick-builders"]
+  },
+  {
+    "slug": "india-explorer-puzzle",
+    "sku": "TTB-BG-405",
+    "title": "India Explorer 60pc Jigsaw Puzzle",
+    "subtitle": "Giant floor puzzle with monuments, wildlife & festivals",
+    "collection": "board-games",
+    "category": "Board Games & Puzzles",
+    "price": 799,
+    "inStock": true,
+    "featured": true,
+    "images": [
+      {
+        "src": "/images/prod-puzzle-blue.webp",
+        "alt": "Vibrant interlocking jigsaw puzzle pieces",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/images/prod-paper-puzzle.webp",
+        "alt": "Colorful illustrated puzzle assembly on tabletop",
+        "width": 960,
+        "height": 641
+      }
+    ],
+    "variants": [
+      {
+        "id": "puzzle-60",
+        "label": "60 Giant Pieces (Ages 4–7)",
+        "edition": "Classic Rainbow",
+        "size": "60 Pieces",
+        "priceDelta": 0,
+        "skuSuffix": "60",
+        "inStock": true
+      },
+      {
+        "id": "puzzle-120",
+        "label": "120 Classic Pieces (Ages 7+)",
+        "edition": "Pastel Giant",
+        "size": "120 Pieces",
+        "priceDelta": 200,
+        "skuSuffix": "120",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      { "label": "Assembled Size", "value": "60 cm × 45 cm" },
+      { "label": "Board", "value": "2.5 mm thick recycled greyboard" },
+      { "label": "Bonus", "value": "Includes A3 reference poster & fun-facts sheet" }
+    ],
+    "description": [
+      "Piece together Bengal tigers, Jaipur palaces, Kerala houseboats, and Himalayan yaks on extra-thick puzzle pieces made for little fingers.",
+      "Builds visual memory, geography curiosity, and patience."
+    ],
+    "care": [
+      "Keep dry; store flat inside the sturdy cylinder box."
+    ],
+    "relatedSlugs": ["monsoon-tabletop-quest", "sunny-bee-crayons"]
+  },
+  {
+    "slug": "sunny-bee-crayons",
+    "sku": "TTB-AC-501",
+    "title": "Sunny Beeswax Crayons & Brush Kit",
+    "subtitle": "16 chunky ergonomic crayons + 6 washable brushes",
+    "collection": "art-craft",
+    "category": "Art & Craft",
+    "price": 699,
+    "compareAtPrice": 849,
+    "badge": "Non-Toxic",
+    "inStock": true,
+    "featured": true,
+    "images": [
+      {
+        "src": "/images/col-artcraft.webp",
+        "alt": "Bright spectrum of kids beeswax crayons",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/images/prod-paintbrushes.webp",
+        "alt": "Colorful paintbrushes and kids art supplies",
+        "width": 960,
+        "height": 640
+      }
+    ],
+    "variants": [
+      {
+        "id": "art-16",
+        "label": "16 Crayons + 6 Brushes",
+        "edition": "Classic Rainbow",
+        "size": "22 Pieces",
+        "priceDelta": 0,
+        "skuSuffix": "22",
+        "inStock": true
+      },
+      {
+        "id": "art-32",
+        "label": "Studio Pack + Sketchbook",
+        "edition": "Deluxe Track",
+        "size": "36 Pieces",
+        "priceDelta": 450,
+        "skuSuffix": "36",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      { "label": "Formula", "value": "Pure beeswax & food-safe mineral pigments" },
+      { "label": "Washability", "value": "Washes off skin and cotton with warm water" },
+      { "label": "Recommended Age", "value": "3 to 10 years" }
+    ],
+    "description": [
+      "Chunky, break-resistant beeswax crayons that glide smoothly onto paper without waxy buildup—paired with soft-bristle toddler-grip paintbrushes.",
+      "Zero paraffin, zero synthetic fragrance."
+    ],
+    "care": [
+      "Store crayons below 35°C away from hot windowsills.",
+      "Rinse brushes immediately after painting."
+    ],
+    "relatedSlugs": ["india-explorer-puzzle", "breeze-cotton-kite"]
+  },
+  {
+    "slug": "breeze-cotton-kite",
+    "sku": "TTB-OD-601",
+    "title": "Breeze Ripstop Rainbow Kite",
+    "subtitle": "Ready-to-fly delta kite with 50m spool & ribbon tails",
+    "collection": "outdoor-play",
+    "category": "Outdoor & Active",
+    "price": 649,
+    "badge": "Weekend Fun",
+    "inStock": true,
+    "featured": true,
+    "images": [
+      {
+        "src": "/images/col-outdoor.webp",
+        "alt": "Colorful kite soaring in a clear blue sky",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/images/prod-kite-park.webp",
+        "alt": "Family flying a bright kite outdoors in the park",
+        "width": 960,
+        "height": 640
+      }
+    ],
+    "variants": [
+      {
+        "id": "kite-delta",
+        "label": "Rainbow Delta (Ages 4+)",
+        "edition": "Classic Rainbow",
+        "size": "110 cm Span",
+        "priceDelta": 0,
+        "skuSuffix": "DLT",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      { "label": "Sail", "value": "Lightweight ripstop nylon with fibreglass rods" },
+      { "label": "Line", "value": "50 m tangle-free ergonomic spool (no glass-coated string)" },
+      { "label": "Recommended Age", "value": "4 to 12 years" }
+    ],
+    "description": [
+      "Assembles in 60 seconds and catches even a gentle park breeze—complete with swirling rainbow tails and a child-safe cotton-blend spool.",
+      "No sharp manjha: designed strictly for safe family park mornings."
+    ],
+    "care": [
+      "Fold dry into the zippered carry sleeve after flying.",
+      "Fly in open parks away from overhead power lines."
+    ],
+    "relatedSlugs": ["sunny-bee-crayons", "monsoon-tabletop-quest"]
+  }
+]

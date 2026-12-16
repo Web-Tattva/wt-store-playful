@@ -1,108 +1,98 @@
-# wt-base: Web Tattva base template
+# wt-store-playful: Retail Store & E-commerce, "Playful Illustrated"
 
-The starter every Web Tattva foundation (niche) template is created from, and through those, every client site.
-Frontend only for now. A backend will replace the data layer later.
+A Web Tattva **foundation template**, created from [wt-base](https://github.com/Web-Tattva/wt-base). It covers the **Retail Store & E-commerce** family in the **Playful Illustrated** style: bright cheerful colours, rounded bouncy cards (`motion` + `lottie-react`), custom vector category illustrations, hover image swap on products, and zero-CLS `<HeavyEffect>` lazy-loading.
 
-Also read `AGENTS.md`: this project uses Next.js 16, which differs from older Next.js. Check `node_modules/next/dist/docs/` before using an API you are unsure of.
+Signature moment: **Bright illustrated categories, bouncy cards; also suits pet and gift shops.**
+
+The demo is a fictional Indian toy shop (**Tara Toy Box**, Indiranagar, Bengaluru, INR prices). Client sites and other retail niches are created by editing only `content/*.json`, `data/*.json`, `public/images/`, and theme tokens.
+
+Frontend only. Cart, wishlist, coupons, search, and checkout are UI-only (`localStorage` / `sessionStorage`) with mock responses from `data/*.json` and `src/lib/forms.ts`.
+
+Also read `AGENTS.md`: this project uses Next.js 16 (App Router, static export).
+
+## Niches this template suits
+
+Any retail store or e-commerce brand where warmth, colour, playful illustrations, and approachable merchandising drive conversions (32+ categories):
+
+- **Toys, Kids & Gifting**: Toy shops (demo), gift shops, invitation designers, stationery shops, bookstores, party & festive hampers.
+- **Pets & Nature**: Pet shops, pet supply stores, plant nurseries, florists, landscaping nurseries, organic farms, organic food stores.
+- **Food, Apparel & Lifestyle**: Sweet shops and mithai stores, boutiques, clothing stores, saree shops, footwear stores, jewellery & artificial jewellery stores, watch shops, optical stores, home decor stores, handicraft stores, kitchenware stores, furniture stores, mattress stores, grocery stores, pharmacies, sports shops, electronics stores, automobile accessories stores, printing & publishing companies.
 
 ## Stack
 
-Next.js 16 (App Router, static export by default) · React 19 · TypeScript strict · Tailwind CSS 4 · shadcn/ui (Radix) · next/font · zod 4 · react-hook-form · motion (LazyMotion) · Lenis (optional) · pnpm.
+Next.js 16 (App Router, static export) · React 19 · TypeScript strict · Tailwind CSS 4 · shadcn/ui (Radix Dialog/Sheet/Checkbox) · next/font · zod 4 · react-hook-form · `motion` (Framer Motion LazyMotion) · `lottie-react` (via `<HeavyEffect>`) · pnpm.
 
 ## Rules (do not break these)
 
-1. **No business text inside components.** Every word a visitor can read comes from JSON:
-   - `content/site.json`: business info, contact, nav, footer, SEO, compliance flags, feature flags, page copy (`pages`), and UI microcopy (`ui`: button labels, form labels, error messages, aria-labels, 404 text).
-   - `content/legal.json`: legal page templates with `{{placeholders}}`.
-   - `data/*.json`: lists (services, team, testimonials, faqs, gallery, stats).
-   - If you need a new string, add it to the JSON **and** to the zod schema in `src/lib/schema.ts`, then pass it in as a prop.
-2. **All data access goes through `src/lib/data.ts`.** Pages and components never import JSON files and never `fetch` content. They call `getSite()`, `getServices()`, `getItem()`, and so on. `data.ts` is server-only. Form submission is `submitForm()` in the client-safe `src/lib/forms.ts`; the page passes `site.forms.endpoint` to the form as a prop. Keep these functions async and keep their return types stable: the backend will swap their bodies, not their signatures.
-3. **Every content file has a strict zod schema** in `src/lib/schema.ts`. Unknown keys are errors. When you add a field, update the schema, the JSON, and (if needed) `scripts/validate-content.ts`. `pnpm validate` must pass.
-4. **Keep the template generic.** No niche-specific wording, layouts, colours or features in wt-base. Niche ideas belong in a foundation template created from wt-base.
-5. **Visual values live in `src/theme/tokens.ts`** (colours, radius, shadow, spacing, motion) and `src/theme/fonts.ts`. Do not hard-code brand colours in components. Use the Tailwind utilities mapped in `src/app/globals.css` (`bg-primary`, `text-muted-foreground`, `bg-surface`, `py-section`, `max-w-site`, `font-heading`...).
-6. **Static-export safe.** No cookies/headers/request-time APIs, no server actions, no API routes, no `next.config` redirects/rewrites/headers. Every dynamic route has `generateStaticParams` and `dynamicParams = false`. Metadata routes use `export const dynamic = "force-static"`.
-7. **Performance budget: Lighthouse mobile 90+ on every page.** Do not add `<Reveal>` or any animation to above-the-fold content (it delays LCP). Never use `backdrop-blur`/`backdrop-filter` on fixed or sticky elements: measured on this template it added about 1.5 s of Total Blocking Time and cost 20+ Lighthouse points. Use a near-opaque background instead. Content images must be WebP/AVIF (run `pnpm images`), never large SVG illustrations: rasterising the old SVG hero placeholder alone cost about 1 s of main-thread time. Third-party embeds (maps, video, chat widgets) load on click, like `MapEmbed` and `YouTubeLite`. Client components import only what they need: never import `src/lib/site-utils.ts`, `schema.ts` values or `data.ts` from a client component unless that page really needs zod (only the contact form does). Use `src/lib/paths.ts` for client-safe helpers.
-8. **Accessibility.** One `<h1>` per page (Hero or PageHeader). Icons are decorative unless given a `label`. Interactive elements are at least 40px tall. External links open in a new tab and include `ui.externalLinkSuffix` for screen readers.
-9. **Honest content.** Placeholder testimonials, team members and stats carry `"sample": true` and show a visible "Sample" badge. Sample reviews are never emitted as structured data. `pnpm validate` blocks a live site (`demoBadge.enabled: false`) that still has sample items, example.com addresses or the sample phone number.
+1. **No business text inside components.** Every word a visitor reads comes from `content/site.json`, `content/legal.json`, or `data/*.json`.
+2. **All data access goes through `src/lib/data.ts`.** Server-only async getters validated by zod (`src/lib/schema.ts`). Pages and components never import JSON directly.
+3. **Strict zod schemas.** `pnpm validate` (`scripts/validate-content.ts`) validates all schemas, cross-file references (`collection` slugs, `relatedSlugs`, internal links), and `/public/images` paths.
+4. **Static-export safe.** `output: "export"`; dynamic routes (`/collections/[slug]`, `/product/[slug]`, `/legal/[slug]`) use `generateStaticParams` and `dynamicParams = false`.
+5. **Performance budget.**
+   - Above-the-fold Hero has no reveal animation (`preload` + `fetchPriority="high"` on the hero image).
+   - No `backdrop-blur` on fixed/sticky elements.
+   - `<LottieBadge>` uses `<HeavyEffect>` (`src/components/motion/heavy-effect.tsx`): renders a crisp static SVG poster immediately and only loads `lottie-react` near the viewport when `features.lite` is false, `prefers-reduced-motion` is off, and `saveData` is off.
+   - `CartDrawer` and `QuickViewModal` are dynamically imported (`src/components/store/store-overlays.tsx`) only when opened.
+   - `features.lite: true` disables bouncy card spring hover, reveal animations, and Lottie.
+6. **Honest content.** Sample testimonials, team members, and stats carry `"sample": true` and show a visible "Sample" badge.
 
-## Map of the code
+## Switching the colour preset and font pairing
 
-```
-content/site.json          business + page copy + UI strings + flags (single source of text)
-content/legal.json         privacy / terms / refund / shipping templates ({{placeholders}})
-data/*.json                services, team, testimonials, faqs, gallery, stats
-public/images/             images (ship pre-optimised WebP/AVIF/SVG: no optimiser in static export)
-scripts/validate-content.ts  `pnpm validate`: schemas + cross-file checks
-scripts/postbuild.ts       flattens prefetch files in out/ (works around a Next.js export bug on Windows)
-scripts/optimize-images.ts `pnpm images`: JPG/PNG -> WebP
-src/lib/schema.ts          zod schemas + types for all content and forms
-src/lib/data.ts            data access layer, server-only (the only thing a backend replaces, with forms.ts)
-src/lib/forms.ts           client-safe submitForm(kind, input, endpoint)
-src/lib/site-utils.ts      server helpers: tel/WhatsApp/maps links, hours, absolute URLs
-src/lib/paths.ts           client-safe helpers (no imports)
-src/lib/routes.ts          static routes list (sitemap + link validation)
-src/lib/seo/               metadata builder, JSON-LD builders, category -> schema.org type
-src/theme/                 tokens.ts (design tokens -> CSS variables), fonts.ts (next/font)
-src/components/ui/         shadcn/ui source (edit sparingly; keep shadcn conventions)
-src/components/primitives/ Container, Section, Grid, Heading, Button, Card, Badge, Icon, Image, Modal, Drawer, Tabs, Accordion, SmartLink
-src/components/forms/      react-hook-form + zod fields (TextField, TextareaField, SelectField, CheckboxField)
-src/components/layout/     Header, MobileMenu, NavLinks, Footer, SiteLogo
-src/components/features/   WhatsAppButton, MobileCallBar, ContactForm, MapEmbed, YouTubeLite, CookieNotice, DemoBadge, JsonLd
-src/components/sections/   Hero, PageHeader, ServicesGrid, StatsBand, Testimonials, TeamGrid, FaqList, GalleryGrid, ContactDetails, CtaBand, ValuesGrid
-src/components/motion/     MotionProvider (reduced motion + lite flag), Reveal, SmoothScrollProvider (Lenis)
-src/components/theme/      ThemeScript (no-flash light/dark), ThemeToggle
-src/app/                   routes: / about services services/[slug] gallery faq contact legal/[slug] 404, sitemap.xml, robots.txt, og.png
-```
+- **Colour preset:** Edit `content/site.json` → `theme.colorPreset`:
+  - `"tangerine"` (default): Warm sunshine cream canvas + bright coral-tangerine primary + marigold highlight. Ideal for toy shops, gift shops, sweet shops, stationery.
+  - `"berry"`: Vibrant berry-plum primary + sky/mint highlights. Ideal for boutiques, invitation designers, party gifts, pet grooming & shops.
+  - `"meadow"`: Fresh meadow teal-emerald primary + sunny amber highlight. Ideal for plant nurseries, organic food stores, pet supply stores, sports & outdoor shops.
+  Presets are defined in `src/theme/presets.ts` and `src/theme/tokens.ts`.
+- **Fonts:** Change the single export in `src/theme/fonts.ts`:
+  - `./font-pairings/playful` (default): `Fredoka` rounded headings + `Nunito` body.
+  - `./font-pairings/friendly`: `Baloo 2` display headings + `Quicksand` body.
+  *(Only the active pairing is imported so `next/font` only preloads the active fonts.)*
 
-## Commands
+## Sections
 
-```bash
-pnpm dev          # local dev server
-pnpm validate     # validate all content (runs automatically before build)
-pnpm lint         # ESLint
-pnpm typecheck    # route types + tsc --noEmit
-pnpm check        # validate + lint + typecheck
-pnpm build        # validate + static export to out/
-pnpm preview      # serve out/ locally (after build)
-pnpm images       # convert public/images/*.jpg|png to optimised WebP
-```
+Every section in `src/components/sections/` accepts `copy` / `data` props and `SectionBaseProps` (`id`, `tone?: "default" | "surface"`). Section order per page is controlled by `content/site.json` → `pages.<page>.sections` via `SectionList` (`src/components/sections/registry.tsx`).
 
-Before you finish any change: `pnpm check && pnpm build` must pass.
+### Shared sections (`SHARED_SECTION_KEYS`)
 
-## Feature flags (content/site.json)
+| Key | Component | Props (besides `id`, `tone`) | Data source |
+| --- | --- | --- | --- |
+| `trustBadges` | `TrustBadgesSection` | `copy`, `badges` | `data/trust-badges.json` |
+| `collections` | `CollectionsSection` | `copy`, `collections`, `learnMoreLabel` | `data/collections.json` (featured; includes `illustration` & `accentTone`) |
+| `featuredProducts` | `FeaturedProductsSection` | `copy`, `products`, `viewAllLabel?`, `viewAllHref?` | `data/products.json` (featured) |
+| `editorialStory` | `EditorialStorySection` | `story`, `externalLabel` | `site.json` → `blocks.editorialStory` |
+| `stats` | `StatsBand` | `stats`, `title` | `data/stats.json` |
+| `reviews` | `Testimonials` | `testimonials`, `sampleLabel` | `data/testimonials.json` |
+| `faq` | `FaqList` | `faqs`, `headingLevel?` | `data/faqs.json` |
+| `team` | `TeamGrid` | `team`, `sampleLabel` | `data/team.json` |
+| `cta` | `CtaBand` | `title`, `subtitle?`, `primary`, `secondary?`, `externalLabel` | `site.json` → `blocks.cta` |
 
-| Flag | Effect |
+### Store UI blocks (`src/components/store/`)
+
+| Component | Purpose | Key Props |
+| --- | --- | --- |
+| `ProductCard` | Bouncy rounded card with hover image swap, wishlist heart, quick view | `product`, `sizes?` |
+| `QuickViewModal` | Lazy-loaded modal with variant picker, add to bag, WhatsApp ask | Reads from `useStore()` |
+| `VariantPicker` | Accessible radiogroup for edition/size variants | `variants`, `selectedId`, `onSelect`, `label` |
+| `CartDrawer` | Lazy-loaded slide-over mini-cart with qty controls, coupon field, checkout CTA | Reads from `useStore()` |
+| `CouponField` | Mock coupon validation (`PLAY10`, `TOYBOX200`) | Reads from `useStore()` |
+| `TrustStrip` | Compact 4-item trust row (safety, COD, returns, gift wrap) | `items`, `className?` |
+| `WhatsAppProductButton` | Prefilled WhatsApp enquiry link for the active product & variant | `whatsappDigits`, `template`, `productTitle`, `variantLabel`, `sku`, `price`, `label` |
+
+## Pages & routes
+
+`/` · `/shop` · `/collections` · `/collections/[slug]` · `/product/[slug]` · `/checkout` · `/order-success` · `/wishlist` · `/search` · `/about` · `/faq` · `/contact` · `/legal/[slug]` (`privacy-policy`, `terms-and-conditions`, `returns`, `shipping`) · `404`
+
+## JSON files to edit when adapting to a new niche
+
+| File | What to change |
 | --- | --- |
-| `features.lite` | Turns off reveal animations and smooth scroll (fastest possible site). |
-| `features.smoothScroll` | Lenis smooth scrolling (off by default; ignored when `lite` or reduced motion). |
-| `features.whatsappButton` | Floating WhatsApp button with the prefilled `contact.whatsappMessage`. |
-| `features.mobileCallBar` | Sticky Call + WhatsApp bar on phones (the floating WhatsApp button then hides on phones). |
-| `features.themeToggle` | Light/dark switch in the header. `theme.defaultMode` sets the starting mode. |
-| `demoBadge.enabled` | "Demo website by Web Tattva" pill. **false = live client site** (stricter validation). |
-| `compliance.cookieNotice` | Cookie/storage notice. |
-| `compliance.legalPages.*` | Which legal pages are built and linked in the footer. |
-| `seo.noindex` | Keeps the site out of search engines (robots.txt disallow, meta noindex, empty sitemap). Use for demos. |
-| `forms.endpoint` | Empty = stub. An https URL = the contact form POSTs JSON there. |
-
-## How to adapt this template to a niche
-
-Goal: a foundation template (e.g. `wt-dentist`, `wt-restaurant`) that still follows every rule above.
-
-1. **Create the repo from the template.** On GitHub use "Use this template" on Web-Tattva/wt-base, or `gh repo create Web-Tattva/wt-<niche> --template Web-Tattva/wt-base --public --clone`. Then `pnpm install`.
-2. **Set the category.** `business.category` in `content/site.json` (see `src/lib/seo/categories.ts` for the list and the schema.org type each one maps to). Add a new key there if the niche is missing. Use `business.schemaType` only for one-off overrides.
-3. **Write niche sample content.** Replace the copy in `content/site.json` (`pages`, `nav`, `footer`, `seo`) and the lists in `data/*.json` with realistic, niche-specific sample content. Keep `"sample": true` on testimonials, team and stats. Keep `demoBadge.enabled: true` and `seo.noindex: true` in the foundation template.
-4. **Re-skin.** Change colours, radius and shadows in `src/theme/tokens.ts` (check AA contrast for every foreground/background pair), fonts in `src/theme/fonts.ts`, and `tokens.og` for the share image. Replace `public/images/*` with optimised images (drop JPG/PNG in, run `pnpm images`, use the .webp with the printed `width`/`height` in JSON; aim for at most about 200 KB each) and `src/app/icon.svg`.
-5. **Pick icons.** Content references icons by key. Add any missing lucide icon to `src/components/primitives/icon-names.ts` and `icon-registry.ts`.
-6. **Add niche data or pages, the right way.**
-   - New list (e.g. `data/menu.json`): add a zod schema in `schema.ts`, a getter in `data.ts` (validated, async), checks in `scripts/validate-content.ts`, then a section component that receives data and copy as props.
-   - New page (e.g. `src/app/menu/page.tsx`): copy in `site.json` → `pages.menu` (schema too), metadata via `pageMetadata()`, breadcrumbs JSON-LD, add the path to `src/lib/routes.ts` so the sitemap and link checks include it.
-   - New UI strings go in `site.json` → `ui` (and the schema).
-7. **Keep it shared.** If a change would help every niche (a bug fix, a better primitive), make it in wt-base first and pull it into the foundation templates.
-8. **Verify.** `pnpm check && pnpm build`, then run Lighthouse (mobile) on the home page and one inner page: 90+ on Performance, Accessibility, Best Practices and SEO.
-
-## Making a client site from a foundation template
-
-1. Create the repo from the foundation template.
-2. Replace all of `content/site.json` and `data/*.json` with the client's real details. Remove or replace every `"sample": true` item.
-3. Set `url` to the real domain, `seo.noindex: false`, `demoBadge.enabled: false`, check `compliance` (legal pages, `jurisdiction`, `gstin`, `grievanceOfficer`, `legalLastUpdated`). Have the client review the legal text: it is a generic starting point, not legal advice.
-4. `pnpm build` (validation will refuse placeholders on a live site), then deploy.
+| `content/site.json` | Business info, `business.category`, contact/address/hours, nav, footer, `theme.colorPreset`, `features`, `store` config (currency, shipping thresholds, `sizeChart`, `trustStrip`, `whatsappProductTemplate`), `blocks`, `pages`, `ui.store` labels |
+| `content/legal.json` | Privacy, terms, returns (`slug: "returns"`), and shipping (`slug: "shipping"`) templates |
+| `data/collections.json` | Store collections (`slug`, `title`, `subtitle`, `description`, `image`, `illustration`, `accentTone`, `featured`) |
+| `data/products.json` | Product catalogue (`slug`, `sku`, `title`, `collection`, `category`, `price`, `images` >= 2, `variants` with `edition`/`size`, `specs`, `description`, `care`) |
+| `data/coupons.json` | Promo codes (`code`, `type`, `value`, `minOrder`, `label`) |
+| `data/trust-badges.json` | 4 trust highlights shown on Home |
+| `data/testimonials.json` | Customer reviews (`sample: true` until real) |
+| `data/faqs.json` | Store FAQs |
+| `data/stats.json`, `data/team.json` | Brand numbers and team (`sample: true` until real) |
+| `public/images/` | Optimised WebP images (run `pnpm images` to convert JPG/PNG) |
