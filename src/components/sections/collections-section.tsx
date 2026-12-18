@@ -53,7 +53,7 @@ export function CollectionsSection({
                 <Link
                   href={collectionPath(col.slug)}
                   className={cn(
-                    "group relative flex h-full flex-col overflow-hidden rounded-3xl border-2 p-4 shadow-sm transition-all duration-300 ease-[var(--wt-easing)] hover:-translate-y-1.5 hover:shadow-lg",
+                    "group relative flex h-full flex-col overflow-hidden rounded-3xl border-2 p-4 shadow-sm transition-all duration-300 ease-[var(--wt-easing)] hover:-translate-y-1.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                     cardTone,
                   )}
                 >
